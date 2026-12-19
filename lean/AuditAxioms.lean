@@ -1,0 +1,13 @@
+import RGGConfluence
+
+#print axioms RGGConfluence.evalMat_mul_eq_self_iff_row_zero
+#print axioms RGGConfluence.evalMat_idempotent
+#print axioms RGGConfluence.evalMat_comm_elimMat_iff
+#print axioms RGGConfluence.volume_integrator_EjAiAj_irreducible
+#print axioms RGGConfluence.rgg_not_locally_confluent
+#print axioms RGGConfluence.rgg_not_confluent
+#print axioms RGGConfluence.deep_zero_row_commutation
+#print axioms RGGConfluence.admissible_row_nonvanishing
+#print axioms RGGConfluence.rgg_term_order_rule5_counterexample
+#print axioms RGGConfluence.rgg_term_order_not_monoid_compatible
+#print axioms RGGConfluence.psi_measure_well_founded
