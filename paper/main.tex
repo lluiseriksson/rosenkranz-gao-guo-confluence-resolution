@@ -3,7 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=2.15cm]{geometry}
+\usepackage[margin=2.1cm,headheight=13pt]{geometry}
 \emergencystretch=2.5em
 \raggedbottom
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -11,7 +11,7 @@
 \usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Disproof of the Rosenkranz-Gao-Guo Confluence Conjecture and Convergent Normal Forms for Polynomial Partial Integral Operators},pdfauthor={Lluis Eriksson}]{hyperref}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -37,6 +37,7 @@
 \newcommand{\Badm}{\mathcal{B}_{\mathrm{adm}}}
 \newcommand{\RRGG}{\mathcal{R}_{\mathrm{RGG}}}
 \newcommand{\RRGGs}{\mathcal{R}^{*}_{\mathrm{RGG}}}
+\newcommand{\Gcorr}{\G[\RBint]_{\mathrm{corr}}}
 \newcommand{\indhier}[1]{\mathfrak{H}(#1)}
 \newcommand{\End}{\operatorname{End}}
 \newcommand{\Frac}{\operatorname{Frac}}
@@ -47,7 +48,7 @@
 \newcommand{\inv}{\operatorname{inv}}
 \newcommand{\bad}{\operatorname{bad}}
 
-\title[Disproof and Repair of the Rosenkranz-Gao-Guo Confluence Conjecture]{Disproof and Complete Repair of the Rosenkranz-Gao-Guo Confluence Conjecture for Partial Integral Operators with Linear Substitutions}
+\title[Disproof of the RGG Confluence Conjecture and Convergent Normal Forms]{Disproof of the Rosenkranz-Gao-Guo Confluence Conjecture and Convergent Normal Forms for Polynomial Partial Integral Operators}
 
 \author{Lluis Eriksson}
 \date{December 2026}
@@ -55,7 +56,7 @@
 \begin{document}
 
 \begin{abstract}
-We resolve the confluence conjecture posed by M.~Rosenkranz, X.~Gao, and L.~Guo (\texttt{arXiv:1503.01694}, Conjecture~4.12; \emph{J. Algebra Appl.} \textbf{18} (2019), 1950207) concerning the ring $\G[\RBint]$ of partial integral operators and linear substitutions over a separated Rota-Baxter hierarchy $(\G,\RBint)$ over a field $K$ of characteristic~$0$. First, for every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, we disprove Conjecture~4.12 unconditionally (even after correcting two minor transcription slips in Propositions~4.2 and~4.7 and independently of the commutativity of $K[A]$): for every $1 \le i < j$, the three-letter word $A_i E_j^* A_j$ reduces to $0$ via Rule~2 and to the irreducible volume integrator $E_j^* A_i A_j$ via Rule~5 followed by Rule~2. More generally, every volume integrator $b M^* J_1 \cdots J_r$ with $M_{i_1\bullet} \neq 0$, $M_{i_k\bullet} = 0$, and $v^{(1)}_{i_k} = \cdots = v^{(k-1)}_{i_k} = 0$ for some $2 \le k \le r$ is irreducible under Table~1 yet vanishes identically in $\G[\RBint]$, proving that the volume integrators of Theorem~4.11 never form a $K$-basis of $\G[\RBint]$. Second, for every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, we show that the term order constructed in the proof of Theorem~4.10 fails both to orient Rule~5 and to be compatible with right multiplication, and we construct a well-founded lexicographic measure $\Psi_n$ proving genuine termination of the completed reduction system $\RRGGs$ obtained by adjoining the deep zero-row annihilation rule $R_{2^*}$ (already a consequence of the original relation ideal) with maximal line-integrator matching. Third, for the canonical polynomial separated Rota-Baxter hierarchy $\G = \indhier{K[x]} = K[x_1, x_2, \dots]$ over any field $K$ of characteristic~$0$, we prove unconditionally in all dimensions $n \ge 1$ and all integration depths $r \ge 0$ via a formal-exponential partial-fraction induction that the $R_{2^*}$-admissible volume integrators $\Badm$ are $K$-linearly independent as operators on $\G$. Consequently, $\Badm$ is an exact $K$-basis of $\G[\RBint]$, the completed system $\RRGGs$ is convergent (Noetherian and confluent) and yields a noncommutative Gr\"obner-Shirshov basis for the relation ideal of $\G[\RBint]$, and the canonical operator representation $\Phi\colon \G[\RBint] \to \End_K(\G)$ is faithful.
+We resolve the confluence conjecture posed by M.~Rosenkranz, X.~Gao, and L.~Guo (\texttt{arXiv:1503.01694}, Conjecture~4.12; \emph{J. Algebra Appl.} \textbf{18} (2019), 1950207) concerning the ring of partial integral operators and linear substitutions over a separated Rota-Baxter hierarchy $(\G,\RBint)$ over a field $K$ of characteristic~$0$. First, we document two minor transcription errors in Propositions~4.2 and~4.7 of~\texttt{arXiv:1503.01694} and an implicit scalar-allocation ambiguity in the tensor-component convention of Rules~7 and~8, giving a self-contained corrected presentation $\Gcorr$ with explicit scalar weights and verifying soundness of the corrected operator relations. Second, for every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, we disprove Conjecture~4.12 unconditionally (for both the literal and corrected Table~1 and independently of $K[A]$-commutativity): for every $1 \le i < j$, the three-letter word $A_i E_j^* A_j$ reduces to $0$ via Rule~2 and to the irreducible volume integrator $E_j^* A_i A_j$ via Rule~5 followed by Rule~2. More generally, every volume integrator $b M^* J_1 \cdots J_r$ with $M_{i_1\bullet} \neq 0$, $M_{i_k\bullet} = 0$, and $v^{(1)}_{i_k} = \cdots = v^{(k-1)}_{i_k} = 0$ for some $2 \le k \le r$ is irreducible under Table~1 yet vanishes identically in $\Gcorr$, proving that the volume integrators of Theorem~4.11 never form a $K$-basis. Third, for every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, we show that the term order constructed in the proof of Theorem~4.10 fails to orient Rule~5, fails right-multiplicative compatibility, and admits an infinite descending chain $A_1 > A_2 > A_3 > \cdots$ without a support bound; we construct a well-founded contextual lexicographic measure $\Psi_n$ (lifted to linear combinations by its multiset extension) proving genuine termination of the completed maximally matched reduction system $\RRGGs$ obtained by replacing Rule~2 with the derived deep zero-row annihilation rule $R_{2^*}$. Fourth, for the canonical polynomial separated Rota-Baxter hierarchy $\G = \indhier{K[x]} = K[x_1, x_2, \dots]$ over any field $K$ of characteristic~$0$, we prove unconditionally in all dimensions $n \ge 1$ and all integration depths $r \ge 0$ via a formal-exponential partial-fraction induction that the $R_{2^*}$-admissible volume integrators $\Badm$ are $K$-linearly independent in $\End_K(\G)$. Consequently, $\Badm$ is an exact $K$-basis of $\Gcorr$, the completed reduction system $\RRGGs$ is convergent (Noetherian and confluent with unique normal forms), and the canonical operator representation $\Phi\colon \Gcorr \to \End_K(\G)$ is faithful, settling the polynomial specialization of the Section~1.1 faithfulness question of~\texttt{arXiv:1503.01694}.
 \end{abstract}
 
 \maketitle
@@ -63,13 +64,13 @@ We resolve the confluence conjecture posed by M.~Rosenkranz, X.~Gao, and L.~Guo 
 \section{Introduction}
 \label{sec:intro}
 
-In their foundational paper \emph{An Algebraic Study of Multivariable Integration and Linear Substitution}~\cite{RGG2015} (published in~\cite{RGG2019}), M.~Rosenkranz, X.~Gao, and L.~Guo introduced the algebraic framework of Rota-Baxter hierarchies $(\F_n, \RBint^{x_n})_{n \in \N}$ equipped with a contravariant monoid action of the substitution monoid $\M(K) = \varinjlim \M_n(K)$ over a field $K$ of characteristic~$0$. Given a separated Rota-Baxter hierarchy $\G = \indhier{\Halg}$ (an admissible coefficient domain induced by a scaled Rota-Baxter bialgebra $\Halg$), they constructed the ring of partial integral operators
+In their foundational paper \emph{An Algebraic Study of Multivariable Integration and Linear Substitution}~\cite{RGG2015} (published in~\cite{RGG2019}), M.~Rosenkranz, X.~Gao, and L.~Guo introduced the algebraic framework of Rota-Baxter hierarchies $(\F_n, \RBint^{x_n})_{n \in \N}$ equipped with a contravariant monoid action of the substitution monoid $\M(K) = \varinjlim \M_n(K)$ over a field $K$ of characteristic~$0$, building on earlier univariate algebraic operator rings~\cite{RRTB2012,GaoGuoRosenkranz2015,Guo2012}. Given a separated Rota-Baxter hierarchy $\G = \indhier{\Halg}$ (an admissible coefficient domain induced by a scaled Rota-Baxter bialgebra $\Halg$), they defined the ring of partial integral operators
 \[
-  \G[\RBint] := \G \amalg_K K[\M]^* \amalg_K K[A] \Bigm/ \mathord{\cong},
+  \G[\RBint] := \G \amalg_K K[\M]^* \amalg_K K[A] \Bigm/ I,
 \]
-where $\mathord{\cong}$ is the two-sided congruence generated by the nine operator relations in Table~1 of~\cite{RGG2015} (Definition~4.8). Throughout this paper, all numbered references to~\cite{RGG2015} (Lemma~4.1 through Conjecture~4.12 and Table~1) follow the preprint numbering of \texttt{arXiv:1503.01694}.
+where $I$ is the two-sided ideal generated by the nine operator relations in Table~1 of~\cite{RGG2015} (Definition~4.8). Throughout this paper, all numbered references to~\cite{RGG2015} (Lemmas~2.2 and~2.7, Definitions~2.3 and~3.9, Equation~(31), Lemma~4.1 through Conjecture~4.12, and Table~1) follow the preprint numbering of \texttt{arXiv:1503.01694}.
 
-Orienting the nine relations of Table~1 from left to right (together with the free-product normalization and $K[A]$-ordering rules of Section~4.2 of~\cite{RGG2015}), Rosenkranz, Gao, and Guo asserted termination (Theorem~4.10) and proved that every element of $\G[\RBint]$ reduces to a $K$-linear combination of \emph{volume integrators}
+Orienting the nine relations of Table~1 from left to right (together with the free-product normalization and $K[A]$-ordering rules of Section~4.2 of~\cite{RGG2015}), Rosenkranz, Gao, and Guo asserted termination (Theorem~4.10) and proved that every element reduces to a $K$-linear combination of \emph{volume integrators}
 \[
   b \, M^* J_1 \cdots J_r, \qquad J_s = A_{i_s} b_s(x_{i_s}) L_{i_s}(v^{(s)})^*, \quad i_1 < \cdots < i_r, \quad M_{i_1\bullet} \neq 0
 \]
@@ -79,44 +80,44 @@ Orienting the nine relations of Table~1 from left to right (together with the fr
 \textbf{Conjecture~4.12 (Rosenkranz-Gao-Guo~\cite{RGG2015}).} \emph{Let $(\G,\RBint)$ be a separated Rota-Baxter hierarchy over a field $K$. Orienting the rules of Table~1 from left to right, one obtains a convergent (i.e., Noetherian and confluent) reduction system.}
 \end{quote}
 
-As noted in~\cite{RGG2015}, convergence of Table~1 would immediately imply that the volume integrators of Theorem~4.11 form a $K$-basis of $\G[\RBint]$ and that Table~1 constitutes a noncommutative Gr\"obner-Shirshov basis~\cite{Bergman1978,BokutChen2014} for the relation ideal. In Section~1.1 of~\cite{RGG2015}, the authors also raised the faithfulness question of whether the algebraic operator relations generate the full kernel $\mathcal{R}$ of the operator representation $\Phi\colon \G[\RBint] \to \End_K(\G)$.
+Convergence of Table~1 would have implied that the volume integrators of Theorem~4.11 form a $K$-basis and give canonical normal forms. Related univariate normal-form and tensor-reduction frameworks for integro-differential operators with substitutions were studied in~\cite{GaoGuoRosenkranz2018,HosseinPoor2018}, where contextual and tensor-ring reduction systems are contrasted with conventional monomial-order Gr\"obner-Shirshov bases~\cite{Bergman1978,BokutChen2014}. In Section~1.1 of~\cite{RGG2015}, the authors also raised the faithfulness question of whether the algebraic operator relations generate the full kernel $\mathcal{R}$ of the canonical operator representation on an analytic smooth-function hierarchy; settling the polynomial specialization $\Phi\colon \Gcorr \to \End_K(\G)$ for $\G = \indhier{K[x]}$ is a core algebraic step toward that program.
 
 \subsection{Main Results}
 \label{ssec:main-results}
 
-We give a complete resolution of Conjecture~4.12, repair the termination proof of Theorem~4.10, identify the exact missing relation family (which already lies in the ideal of Definition~4.8), and establish the complete basis, convergence, Gr\"obner-Shirshov, and faithfulness theorems for the canonical polynomial hierarchy $\G = \indhier{K[x]}$.
+We give a complete resolution of Conjecture~4.12, present a self-contained corrected presentation $\Gcorr$ with explicit tensor scalar weights, repair the termination proof of Theorem~4.10, identify the exact missing relation family (which already lies in the relation ideal of the corrected Table~1), and establish the exact $K$-basis, convergence, unique normal-form, and faithfulness theorems for the canonical polynomial hierarchy $\G = \indhier{K[x]}$.
 
 \begin{enumerate}[label=\textbf{(\Roman*)},leftmargin=2.4em]
   \item \textbf{Unconditional Disproof of Conjecture~4.12 (Theorem~\ref{thm:disproof}).}
-  For every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, the reduction system $\RRGG$ of Table~1 (even using the mathematically sound versions of Rules~5 and~8, correcting the two transcription slips documented in Remark~\ref{rem:typos}) is neither locally confluent nor confluent:
+  For every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, the reduction system $\RRGG$ of Table~1 (for both the literal printed rules of~\cite{RGG2015} and the mathematically corrected Rules~5 and~8 of Section~\ref{sec:prelim}) is neither locally confluent nor confluent:
   \begin{enumerate}[label=(\alph*)]
     \item \emph{Minimal three-letter critical pair (independent of $K[A]$-commutativity):} For every $1 \le i < j$, the word $A_i E_j^* A_j$ reduces to $0$ via Rule~2 and to the irreducible volume integrator $E_j^* A_i A_j$ via Rule~5 followed by Rule~2.
     \item \emph{Minimal two-letter critical pair (via $K[A]$-commutativity):} For every $1 \le i < j$, the word $A_j A_i$ reduces to $A_i A_j$ under $K[A]$-ordering and to $A_i A_j - E_j^* A_i A_j$ under Rule~7 ($h=g=1$, $v=w=0$), yielding the same irreducible obstruction $E_j^* A_i A_j$.
-    \item \emph{Infinite deep zero-row family:} For every depth $r \ge 2$, every strictly increasing tuple $1 \le i_1 < \cdots < i_r$, every $k \in \{2,\dots,r\}$, every basis element $b \in \G$, every line integrators $J_s = A_{i_s} b_s(x_{i_s}) L_{i_s}(v^{(s)})^*$ ($1 \le s \le r$), and every $M \in \M(K)$ satisfying $M_{i_1\bullet} \neq 0$, $M_{i_k\bullet} = 0$, and $v^{(1)}_{i_k} = \cdots = v^{(k-1)}_{i_k} = 0$, the word $b M^* J_1 \cdots J_r$ is an irreducible volume integrator under $\RRGG$ yet equals $0$ in $\G[\RBint]$. Consequently, the volume integrators of Theorem~4.11 never form a $K$-basis of $\G[\RBint]$.
+    \item \emph{Infinite deep zero-row family:} For every depth $r \ge 2$, every strictly increasing tuple $1 \le i_1 < \cdots < i_r$, every $k \in \{2,\dots,r\}$, every basis element $b \in \G$, every line integrators $J_s = A_{i_s} b_s(x_{i_s}) L_{i_s}(v^{(s)})^*$ ($1 \le s \le r$), and every $M \in \M(K)$ satisfying $M_{i_1\bullet} \neq 0$, $M_{i_k\bullet} = 0$, and $v^{(1)}_{i_k} = \cdots = v^{(k-1)}_{i_k} = 0$, the word $b M^* J_1 \cdots J_r$ is an irreducible volume integrator under $\RRGG$ yet equals $0$ in $\Gcorr$ (and in the literal quotient as well, using only Rules~1, 2, and equal-pivot Rule~5). Consequently, the volume integrators of Theorem~4.11 never form a $K$-basis.
   \end{enumerate}
 
-  \item \textbf{Refutation of the Stated Term Order in Theorem~4.10 and Complete Termination Repair (Theorem~\ref{thm:termination}).}
+  \item \textbf{Refutation of the Stated Term Order in Theorem~4.10 and Contextual Termination Repair (Theorem~\ref{thm:termination}).}
   For every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$:
   \begin{enumerate}[label=(\alph*)]
-    \item The term order $>$ defined in the proof of Theorem~4.10 of~\cite{RGG2015} fails to orient Rule~5 (e.g., $M = \bigl(\begin{smallmatrix} 1 & 0 \\ 1 & 2 \end{smallmatrix}\bigr)$ at $j=1$ is not of the form $L_1(v)$ yet satisfies $N(M^*) = 0$) and fails right-multiplicative compatibility ($A_2 A_1 > A_1 A_2$ yet $A_2 A_1 T_1(1)^* < A_1 A_2 T_1(1)^*$).
-    \item Let $\RRGGs$ be the completed rewrite system obtained from the corrected Table~1 by replacing Rule~2 with the deep zero-row annihilation rule $R_{2^*}$, enforcing maximal line-integrator matching in Rules~7 and~8, and omitting $K[A]$-commutativity as a redundant rule (since Rule~7 plus $R_{2^*}$ derives $A_j A_i \to (1 - E_j^*) A_i A_j \to A_i A_j$). Every rewrite step in $\RRGGs$ preserves the finite support dimension $n$ and strictly decreases the explicit well-founded lexicographic measure $\Psi_n(W) \in \N \times (\N^5)^r \times \N^2$. Hence $\RRGGs$ is Noetherian, and every element of $\G[\RBint]$ reduces in finitely many steps to a $K$-linear combination of $R_{2^*}$-admissible volume integrators $\Badm$.
+    \item The term order $>$ defined in the proof of Theorem~4.10 of~\cite{RGG2015} fails to orient Rule~5 (e.g., $M = \bigl(\begin{smallmatrix} 1 & 0 \\ 1 & 2 \end{smallmatrix}\bigr)$ at $j=1$ is not of the form $L_1(v)$ yet satisfies $N(M^*) = 0$), fails right-multiplicative compatibility ($A_2 A_1 > A_1 A_2$ yet $A_2 A_1 T_1(1)^* < A_1 A_2 T_1(1)^*$), and admits the infinite descending chain $A_1 > A_2 > A_3 > \cdots$ without a fixed support bound $n$.
+    \item Let $\RRGGs$ be the completed maximally matched reduction system obtained from the corrected Table~\ref{tab:rules} by replacing Rule~2 with the deep zero-row annihilation rule $R_{2^*}$, enforcing maximal line-integrator matching (with explicit blocking of non-univariate coefficients) in Rules~7 and~8, and omitting $K[A]$-commutativity as a redundant rule (since Rule~7 plus $R_{2^*}$ derives $A_j A_i \to (1 - E_j^*) A_i A_j \to A_i A_j$). Every rewrite step in $\RRGGs$ preserves the finite support dimension $n$ and strictly decreases the explicit well-founded contextual measure $\Psi_n(W)$ on every surviving output monomial, and hence strictly decreases the multiset extension $\Psi_n^{\mathrm{mul}}$ on finite $K$-linear combinations. Thus $\RRGGs$ is Noetherian, and every element of $\Gcorr$ reduces in finitely many steps to a $K$-linear combination of $R_{2^*}$-admissible volume integrators $\Badm$. (We also explain why Rule~8 precludes any global multiplicatively compatible total monomial well-order on the free monoid, so $\RRGGs$ is a convergent contextual reduction system rather than a conventional global-order Gr\"obner-Shirshov basis.)
   \end{enumerate}
 
-  \item \textbf{Exact $K$-Basis, Convergence, Gr\"obner-Shirshov Basis, and Faithfulness on $\G = \indhier{K[x]}$ (Theorem~\ref{thm:complete-repair}).}
+  \item \textbf{Exact $K$-Basis, Convergence, Unique Normal Forms, and Faithfulness on $\G = \indhier{K[x]}$ (Theorem~\ref{thm:complete-repair}).}
   For the canonical polynomial separated Rota-Baxter hierarchy $\G = \indhier{K[x]} = K[x_1, x_2, \dots]$ over any field $K$ of characteristic~$0$, and in all dimensions $n \ge 1$ and all integration depths $r \ge 0$:
   \begin{enumerate}[label=(\alph*)]
     \item The operator images $\{\Phi(K) \mid K \in \Badm\}$ are $K$-linearly independent in $\End_K(\G)$, proved by an algebraic formal-exponential partial-fraction induction on $r_{\max}$ inside the fraction field $\Frac(K[x_1,\dots,x_n][\![\xi_1,\dots,\xi_n]\!])$.
-    \item $\Badm$ is an exact $K$-basis of $\G[\RBint]$, every element of $\G[\RBint]$ has a unique normal form under $\RRGGs$, and $\RRGGs$ is convergent (Noetherian and confluent), forming a noncommutative Gr\"obner-Shirshov basis for the relation ideal of $\G[\RBint]$ (which coincides with the original ideal of Definition~4.8 using the sound forms of Rules~5 and~8, since $R_{2^*}$ is derived from Rules~1, 2, and~5).
-    \item The canonical representation $\Phi\colon \G[\RBint] \to \End_K(\G)$ is injective (faithful), resolving the Section~1.1 faithfulness question $\mathcal{R} = \mathcal{R}'$ of~\cite{RGG2015} affirmatively for $\G = \indhier{K[x]}$.
+    \item $\Badm$ is an exact $K$-basis of $\Gcorr$, every element of $\Gcorr$ has a unique normal form under $\RRGGs$, and the completed maximally matched system $\RRGGs$ is convergent (Noetherian and confluent) for the corrected relation ideal $I_{\mathrm{corr}}$ (which equals the ideal generated by $\RRGGs$, since $R_{2^*}$ is derived from Rules~1, 2, and equal-pivot Rule~5).
+    \item The canonical representation $\Phi\colon \Gcorr \to \End_K(\G)$ is injective (faithful), resolving the polynomial specialization of the Section~1.1 faithfulness question $\mathcal{R} = \mathcal{R}'$ of~\cite{RGG2015} affirmatively for $\G = \indhier{K[x]}$.
   \end{enumerate}
 \end{enumerate}
 
 \subsection{Outline and Independent Verification Layers}
 \label{ssec:outline}
 
-Section~\ref{sec:prelim} recalls the exact notation of~\cite{RGG2015} and documents the two transcription slips in Propositions~4.2 and~4.7. Section~\ref{sec:disproof} proves Theorem~\ref{thm:disproof}. Section~\ref{sec:termination} proves Theorem~\ref{thm:termination}. Section~\ref{sec:main-proof} proves Theorem~\ref{thm:complete-repair}. All proofs in Sections~\ref{sec:disproof} through~\ref{sec:main-proof} are completely self-contained and require no external files or computer assistance. Appendix~\ref{app:repro} documents the independent verification suite (zero-float exact rational symbolic audit, 50-digit \texttt{mpmath} Gauss-Legendre cross-check, adversarial \texttt{pytest} suite, and Pure-\texttt{Init} Lean~4.36.0 formalization of 11 core algebraic theorems).
+Section~\ref{sec:prelim} recalls the exact notation of~\cite{RGG2015}, gives the self-contained corrected presentation $\Gcorr$ with explicit tensor scalar weights, and documents the soundness of the corrected Rules~5 and~8 alongside the two transcription slips of~\cite{RGG2015}. Section~\ref{sec:disproof} proves Theorem~\ref{thm:disproof}. Section~\ref{sec:termination} proves Theorem~\ref{thm:termination} and records the Rule~8 obstruction to conventional global monomial orderings. Section~\ref{sec:main-proof} proves Theorem~\ref{thm:complete-repair}. All proofs in Sections~\ref{sec:prelim} through~\ref{sec:main-proof} are completely self-contained and require no external files or computer assistance. Appendix~\ref{app:repro} documents the independent verification suite (zero-float exact rational symbolic audit, 55-digit \texttt{mpmath} Gauss-Legendre cross-check, adversarial \texttt{pytest} suite, and Pure-\texttt{Init} Lean~4.36.0 formalization of 11 selected principal algebraic theorems).
 
-\section{Preliminaries, Notation, and Corrected Operator Relations}
+\section{Preliminaries, Self-Contained Corrected Presentation, and Soundness}
 \label{sec:prelim}
 
 Throughout this paper, $K$ denotes a field of characteristic~$0$ ($\Q \subseteq K$), and $\N = \{1,2,\dots\}$ indexes the coordinate variables $x_1, x_2, \dots$. Following~\cite{RGG2015}, we denote by $\M_n(K)$ the monoid of $n \times n$ matrices over $K$, embedded into $\M_{n+1}(K)$ via $M \mapsto M \oplus (1)$, and by $\M(K) = \varinjlim_{n \ge 1} \M_n(K)$ the direct-limit substitution monoid with identity $I$. For $M \in \M_n(K)$, we write $M_{r\bullet}$ for row $r$ and $M_{\bullet c}$ for column $c$ ($1 \le r, c \le n$). Three distinguished families of matrices in $\M_n(K)$ play a central role:
@@ -126,48 +127,114 @@ Throughout this paper, $K$ denotes a field of characteristic~$0$ ($\Q \subseteq 
   \item the \emph{transvection} (horizontal shear) $T_i(v) := I_n + \sum_{c \neq i} v_c e_{i,c}$ for $v \in K^{n-1}$, and the \emph{diagonal scaling} $d_{i,\lambda} := I_n + (\lambda - 1) e_{ii}$ for $\lambda \in K^\times$.
 \end{itemize}
 
-A \emph{Rota-Baxter hierarchy} $(\F_n, \RBint^{x_n})_{n \in \N}$ over $K$ consists of an ascending $K$-algebra $\F = \varinjlim \F_n$ ($\F_0 = K$) equipped with a straight contravariant monoid action $(M, f) \mapsto M^*(f) = f[M]$ satisfying $(MN)^* = N^* M^*$, $M^*(\F_n) \subseteq \F_n$ for $M \in \M_n(K)$, $E_n^*(\F_n) \subseteq \F_{n-1}$, and commuting ordinary Rota-Baxter operators $\RBint^{x_n}$ satisfying the scaling, transvection, and vertical substitution axioms of Definition~2.6 of~\cite{RGG2015}. In the canonical polynomial hierarchy $\F = \indhier{K[x]} = K[x_1, x_2, \dots]$, the action is $(M^* f)(x_1,\dots,x_n) = f((Mx)_1,\dots,(Mx)_n)$ and $(\RBint^{x_j} f)(x_1,\dots,x_n) = \int_0^{x_j} f(x_1,\dots,t,\dots,x_n)\,dt$. A Rota-Baxter hierarchy is \emph{separated} if $\G = \indhier{\Halg}$ for a scaled Rota-Baxter bialgebra $\Halg$ over $K$ (Definition~3.10 of~\cite{RGG2015}); by Lemma~2.4 of~\cite{RGG2015}, $K[x_1, x_2, \dots]$ embeds into every Rota-Baxter hierarchy via $x_i \mapsto \RBint^{x_i}(1)$, making $\indhier{K[x]}$ the minimal separated Rota-Baxter hierarchy.
+A \emph{Rota-Baxter hierarchy} $(\F_n, \RBint^{x_n})_{n \in \N}$ over $K$ consists of an ascending $K$-algebra $\F = \varinjlim \F_n$ ($\F_0 = K$) equipped with a straight contravariant monoid action $(M, f) \mapsto M^*(f) = f[M]$ satisfying $(MN)^* = N^* M^*$, $M^*(\F_n) \subseteq \F_n$ for $M \in \M_n(K)$, $E_n^*(\F_n) \subseteq \F_{n-1}$, and commuting ordinary Rota-Baxter operators $\RBint^{x_n}$ satisfying the scaling, transvection, and vertical substitution axioms of Definition~2.3 of~\cite{RGG2015}. In the canonical polynomial hierarchy $\F = \indhier{K[x]} = K[x_1, x_2, \dots]$, the action is $(M^* f)(x_1,\dots,x_n) = f((Mx)_1,\dots,(Mx)_n)$ and $(\RBint^{x_j} f)(x_1,\dots,x_n) = \int_0^{x_j} f(x_1,\dots,t,\dots,x_n)\,dt$. A Rota-Baxter hierarchy is \emph{separated} if $\G = \indhier{\Halg}$ for a scaled Rota-Baxter bialgebra $\Halg$ over $K$ (Definition~3.9 of~\cite{RGG2015}); by Lemmas~2.2 and~2.7(a,d) of~\cite{RGG2015}, $K[x_1, x_2, \dots]$ embeds into every Rota-Baxter hierarchy via $x_i \mapsto \RBint^{x_i}(1)$, making $\indhier{K[x]}$ the minimal separated Rota-Baxter hierarchy.
 
-Fix an ordered $K$-basis $(b_\alpha)$ of $\G_1 = \Halg$ with $b_0 = 1$, inducing the product basis of $\G_n \cong \Halg^{\otimes n}$. Following Section~4.1 of~\cite{RGG2015}, $\G_{(j)} = (1\; j)^* \G_1$ denotes univariate coefficients in $x_j$, and for $g \in \G_n$ we write $g\{j\}$ and $g\{j\}'$ for its tensor component sequences under the Einstein summation convention over Greek indices $\mu$. The free $K$-algebra model of $\G \amalg_K K[\M]^* \amalg_K K[A]$ is generated by non-unit basis elements $b \in \G \setminus K$, non-identity matrices $M^* \in \M(K) \setminus \{I\}$, and integrators $A_i$ ($i \in \N$), with adjacent basis elements in $\G$ multiplied and expanded in the basis, adjacent matrices multiplied contravariantly ($M_1^* M_2^* = (M_2 M_1)^*$), and $1_\G, I^*$ omitted.
+\subsection{Weighted Tensor Expansions and Free-Product Normalization}
+\label{ssec:weighted-tensors}
+
+Fix an ordered $K$-basis $(b_\alpha)$ of $\G_1 = \Halg$ with $b_0 = 1$, inducing the product basis of $\G_n \cong \Halg^{\otimes n}$. Let $\G_{(j)} := (1\; j)^* \G_1$ denote univariate coefficients in coordinate $x_j$, let $\G_{\neq j} := \operatorname{span}_K\{\prod_{t \neq j} f_t(x_t) \mid f_t \in \G_{(t)}\}$ denote coefficients independent of $x_j$, and for any finite active coordinate set $C \subseteq \N$ let $\G_{(C)} := \bigotimes_{t \in C} \G_{(t)}$.
+
+To eliminate a subtle scalar-allocation ambiguity in the ambient component convention of~\cite{RGG2015} (Section~4.1, pp.~30 and~31, which permits attaching scalar coefficients to coordinate~$1$, thereby losing those scalars whenever Rules~7 or~8 extract only active coordinates $> 1$), we adopt the following \emph{explicit weighted tensor decomposition convention} throughout:
+\begin{itemize}[leftmargin=2em]
+  \item For any $f \in \G_{(C)}$ supported on an active subset $C \subseteq \N$, write its unique product-basis expansion with explicit scalars $c_\mu \in K$ carried outside the pure basis tensors:
+  \begin{equation}
+  \label{eq:weighted-tensor}
+    f = \sum_\mu c_\mu \prod_{t \in C} f_{t,\mu}(x_t), \qquad c_\mu \in K,\quad f_{t,\mu} \in \G_{(t)} \text{ basis elements}.
+  \end{equation}
+  \item For complementary decompositions relative to a single coordinate $j$ (used in Rules~R3/4 and~R5), write $g = \sum_\mu c_\mu \, g'_\mu \, g_{j,\mu}(x_j)$ with $c_\mu \in K$, $g'_\mu \in \G_{\neq j}$, and $g_{j,\mu} \in \G_{(j)}$.
+\end{itemize}
+(As a concrete illustration of why explicit scalars $c_\mu$ are mandatory, take $n = 3$, $i = 2$, $k = 3$, $h = g = 1$, $w_3 = 2$, $v = 0$ in Rule~R8: the transformed function is $\tilde{h} = \frac{1}{2} \in \G_{(2,3,4)}$. Under RGG's literal ambient-coordinate convention $(1/2, 1, 1, 1)$, extracting coordinates $\{2, 3, 4\}$ drops the factor $1/2$, turning the true value $(A_2 L_2(2)^* A_2)(1) = x_2^2/2$ into the false value $(L_2(2)^* A_2 - A_2 L_2(2)^*) A_3(1) = x_2^2$. Similarly, in Rule~R7 with $i = 2, j = 3, h(x_3) = x_3, g = 1, v_3 = 1, w = 0$, storing the $-1$ coefficient of $\tilde{h} = x_3 - x_2$ in coordinate~$1$ turns the true value $\frac{1}{2} x_2 x_3^2$ into $\frac{1}{2} x_2 x_3^2 + x_2^2 x_3$. Retaining $c_\mu \in K$ explicitly in~\eqref{eq:weighted-tensor} resolves both defects completely.)
+
+The free $K$-algebra model $\mathcal{A}_{\mathrm{free}} := \G \amalg_K K[\M]^* \amalg_K K[A]$ is spanned by normalized words over non-unit basis elements $b \in \G \setminus K$, non-identity matrices $M^* \in \M(K) \setminus \{I\}$, and integrators $A_i$ ($i \in \N$), with adjacent basis elements in $\G$ multiplied and expanded in the basis, adjacent matrices multiplied contravariantly ($M_1^* M_2^* = (M_2 M_1)^*$), and $1_\G, I^*$ omitted.
+
+\subsection{Complete Specification and Soundness of the Corrected Operator Relations}
+\label{ssec:corrected-rules}
+
+Table~\ref{tab:rules} states all nine corrected operator rewrite rules (with exact individual index ranges and explicit scalar weights $c_\mu$) together with the deep zero-row annihilation rule $R_{2^*}$. All auxiliary quantities appearing in Rules~R5, R7, and~R8 are defined explicitly immediately below Table~\ref{tab:rules}.
 
 \begin{table}[htbp]
 \centering
-\caption{The nine operator rewrite rules of Table~1 in~\cite{RGG2015} (with the mathematically sound forms of Rules~5 and~8 from Remark~\ref{rem:typos}) together with the deep zero-row annihilation rule $R_{2^*}$ of Theorem~\ref{thm:termination}. Here $1 \le i < j$, $M \in \M_n(K)$, $g, h \in \G_1$, and $J_s = A_{i_s} b_s(x_{i_s}) L_{i_s}(v^{(s)})^*$ ($i_1 < \cdots < i_k$).}
+\caption{The nine corrected operator rewrite rules (with explicit scalar weights $c_\mu \in K$ and individual index ranges) together with the deep zero-row annihilation rule $R_{2^*}$ of Theorem~\ref{thm:termination}. Auxiliary matrices, vectors, and weighted expansions are defined in~\eqref{eq:aux-R5}, \eqref{eq:aux-R7}, and~\eqref{eq:aux-R8}.}
 \label{tab:rules}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.4cm}>{\raggedright\arraybackslash}p{6.9cm}@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.6cm}>{\raggedright\arraybackslash}p{6.7cm}@{}}
 \toprule
-Rule & Rewrite Pattern & Side Condition \\
+Rule & Rewrite Pattern & Index Range and Side Condition \\
 \midrule
-R1 & $M^* g \to g[M]\, M^*$ & $M \neq I$, $g \in \G \setminus K$ \\
-R2 & $M^* A_i \to 0$ & $M_{i\bullet} = 0$ \\
-R3/4 & $A_j g(x_i) \to g(x_i) A_j$ & $i \neq j$ (tensor-expanded for general $g \in \G$) \\
-R5 & $A_j g(x_j) M^* \to M_{ij}^{-1} \gamma'_\mu (1 - E_j^*) \tilde{M}^* A_i \gamma[i\;j][d_{i,1/M_{ij}}]_\mu L_i(l)^*$ & $M \neq L_j(v)$, $i = \min\{k \mid M_{kj} \neq 0\} < \infty$ \\
-R6 & $A_j g(x_j) M^* \to (\RBint^{x_j} g(x_j)) M^*$ & $M_{\bullet j} = 0$ ($i = \infty$) \\
-R7 & $A_j h(x_j) L_j(w)^* A_i g(x_i) L_i(v)^* \to (1 - E_j^*) A_i \eta'_\mu L_i(v')^* A_j \eta_\mu L_j(w)^*$ & $i < j$ \\
-R8 & $A_i h(x_i) L_i(w)^* A_i g(x_i) L_i(v)^* \to L_k^{-1}(w')^* \chi''[k\;n{+}1]_\mu \bigl(L_i(\bar{w})^* A_i g \chi'_\mu L_i(v')^* - A_i g \chi'_\mu L_i(v' + \bar{w})^*\bigr) A_k \chi_\mu L_k(w')^*$ & $w \neq 0$, $k = \min\{m > i \mid w_m \neq 0\}$, $\tilde{h} = h[-(v'_k/w_k)e_i + e_k/w_k - e_{n+1}/w_k]/w_k$ \\
-R9 & $A_j g(x_j) A_j \to (\RBint^{x_j} g(x_j)) A_j - A_j (\RBint^{x_j} g(x_j))$ & $g \in \G_1$ ($g=1$ allowed) \\
+R1 & $M^* g \to g[M]\, M^*$ & Any $n \ge 1$, $M \in \M_n(K) \setminus \{I\}$, $g \in \G \setminus K$ \\
+R2 & $M^* A_i \to 0$ & Any $1 \le i \le n$, $M \in \M_n(K)$ with $M_{i\bullet} = 0$ \\
+R3/4 & $A_j g \to \sum_\mu c_\mu \, g'_\mu \, A_j g_{j,\mu}(x_j)$ & Any $j \ge 1$, $g \in \G \setminus \G_{(j)}$, $g = \sum_\mu c_\mu g'_\mu g_{j,\mu}(x_j)$ \\
+R5 & $A_j g(x_j) M^* \to M_{ij}^{-1} \sum_\mu c_\mu \, \gamma'_\mu (1 - E_j^*) \widetilde{M}^* A_i \gamma_\mu[i\;j][d_{i,1/M_{ij}}] L_i(l)^*$ & Any $1 \le j \le n$, $g \in \G_{(j)}$, $M \in \M_n(K)$, $M_{\bullet j} \neq 0$, $M \neq L_j(v)$, $i = \min\{m \mid M_{mj} \neq 0\} \in \{1,\dots,n\}$ \\
+R6 & $A_j g(x_j) M^* \to (\RBint^{x_j} g(x_j)) M^*$ & Any $1 \le j \le n$, $g \in \G_{(j)}$, $M \in \M_n(K)$ with $M_{\bullet j} = 0$ \\
+R7 & $A_j h(x_j) L_j(w)^* A_i g(x_i) L_i(v)^* \to (1 - E_j^*) \sum_\mu c_\mu A_i \, g(x_i)\eta'_\mu L_i(v')^* A_j \eta_\mu L_j(w)^*$ & $1 \le i < j \le n$, $h \in \G_{(j)}$, $g \in \G_{(i)}$, $w \in K^{n-j}$, $v \in K^{n-i}$ \\
+R8 & $A_i h(x_i) L_i(w)^* A_i g(x_i) L_i(v)^* \to \sum_\mu c_\mu L_k(-w')^* \chi''_\mu[k\;n{+}1] \bigl(L_i(\bar{w})^* A_i g \chi'_\mu L_i(v')^* - A_i g \chi'_\mu L_i(v' + \bar{w})^*\bigr) A_k \chi_\mu L_k(w')^*$ & $1 \le i < n$, $h,g \in \G_{(i)}$, $v,w \in K^{n-i}$, $w \neq 0$, $k = \min\{m > i \mid w_m \neq 0\} \in \{i{+}1,\dots,n\}$ \\
+R9 & $A_j g(x_j) A_j \to (\RBint^{x_j} g(x_j)) A_j - A_j (\RBint^{x_j} g(x_j))$ & Any $j \ge 1$, $g \in \G_{(j)}$ ($g = 1$ allowed) \\
 \midrule
-$R_{2^*}$ & $M^* J_1 \cdots J_k \to 0$ & $k \ge 1$, $M_{i_k\bullet} = 0$, $v^{(1)}_{i_k} = \cdots = v^{(k-1)}_{i_k} = 0$ \\
+$R_{2^*}$ & $M^* J_1 \cdots J_k \to 0$ & $k \ge 1$, $1 \le i_1 < \cdots < i_k \le n$, $M_{i_k\bullet} = 0$, $v^{(1)}_{i_k} = \cdots = v^{(k-1)}_{i_k} = 0$ ($J_s = A_{i_s} b_s(x_{i_s}) L_{i_s}(v^{(s)})^*$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+We specify all auxiliary data in Table~\ref{tab:rules} directly (where $v \in K^{n-i}$ is indexed by coordinates $i+1, \dots, n$, and $h[u]$ denotes the substitution of the linear form $\sum_m u_m x_m$ for the univariate argument of $h \in \G_1$):
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Rule~R5:} Given $j \in \{1,\dots,n\}$ and $M \in \M_n(K)$ with $M_{\bullet j} \neq 0$, let $i := \min\{m \in \{1,\dots,n\} \mid M_{mj} \neq 0\}$ (note that $i < j$, $i = j$, and $i > j$ are all permitted). Define
+  \begin{equation}
+  \label{eq:aux-R5}
+    l := (M_{i+1,j}/M_{ij},\,\dots,\,M_{n,j}/M_{ij})^T \in K^{n-i}, \qquad
+    \widetilde{M} := L_i(-l)\, M \in \M_n(K),
+  \end{equation}
+  so column $j$ of $\widetilde{M}$ equals $M_{ij} e_i$ and $M = L_i(l) \widetilde{M}$. Let $\tilde{g} := g\bigl[e_j - \sum_{c \neq j} (M_{ic}/M_{ij}) e_c\bigr] \in \G_n$ and expand $\tilde{g} = \sum_\mu c_\mu \, \gamma'_\mu \, \gamma_\mu(x_j)$ with $c_\mu \in K$, $\gamma'_\mu \in \G_{\neq j}$, and $\gamma_\mu \in \G_{(j)}$; then $\gamma_\mu[i\;j][d_{i,1/M_{ij}}] \in \G_{(i)}$.
+  \item \textbf{Rule~R7:} Given $1 \le i < j \le n$, $h \in \G_{(j)}$, $g \in \G_{(i)}$, $w \in K^{n-j}$, and $v \in K^{n-i}$, define
+  \begin{equation}
+  \label{eq:aux-R7}
+    v' := (v_{i+1}, \dots, v_j,\, v_{j+1} - w_{j+1} v_j, \dots, v_n - w_n v_j)^T \in K^{n-i}, \qquad
+    \tilde{h} := h[e_j - v_j e_i] \in \G_{(i,j)},
+  \end{equation}
+  and expand $\tilde{h} = \sum_\mu c_\mu \, \eta'_\mu(x_i) \, \eta_\mu(x_j)$ with $c_\mu \in K$, $\eta'_\mu \in \G_{(i)}$, and $\eta_\mu \in \G_{(j)}$.
+  \item \textbf{Rule~R8:} Given $1 \le i < n$, $h, g \in \G_{(i)}$, and $v, w \in K^{n-i}$ with $w \neq 0$, let $k := \min\{m > i \mid w_m \neq 0\} \in \{i+1,\dots,n\}$ (so $w_k \neq 0$). Define
+  \begin{equation}
+  \label{eq:aux-R8}
+  \begin{gathered}
+    \bar{w} := w_k e_{k-i} \in K^{n-i}, \qquad
+    w' := (w_{k+1}/w_k, \dots, w_n/w_k)^T \in K^{n-k}, \\
+    v' := (v_{i+1}, \dots, v_k,\, v_{k+1} - w'_{k+1} v_k, \dots, v_n - w'_n v_k)^T \in K^{n-i} \quad (\text{note } v'_k = v_k), \\
+    \tilde{h} := \frac{1}{w_k}\, h\!\left[-\frac{v'_k}{w_k} e_i + \frac{1}{w_k} e_k - \frac{1}{w_k} e_{n+1}\right] \in \G_{(i,k,n+1)},
+  \end{gathered}
+  \end{equation}
+  where $\bar{w}$ has entry $w_k$ in coordinate $k$ and $0$ elsewhere; expand $\tilde{h} = \sum_\mu c_\mu \, \chi'_\mu(x_i) \allowbreak \chi_\mu(x_k)\, \chi''_\mu(x_{n+1})$ with $c_\mu \in K$, $\chi'_\mu \in \G_{(i)}$, $\chi_\mu \in \G_{(k)}$, and $\chi''_\mu \in \G_{(n+1)}$ (so $\chi''_\mu[k\;n+1] \in \G_{(k)}$).
+\end{itemize}
+
+\begin{definition}[Corrected Operator Ring $\Gcorr$]
+\label{def:corrected-ring}
+Let $(\G, \RBint)$ be a separated Rota-Baxter hierarchy over a field $K$ of characteristic~$0$. Let $I_{\mathrm{corr}} \trianglelefteq \mathcal{A}_{\mathrm{free}}$ be the two-sided ideal generated by the nine corrected relations R1 through R9 of Table~\ref{tab:rules} (using the explicit definitions~\eqref{eq:aux-R5}, \eqref{eq:aux-R7}, and~\eqref{eq:aux-R8} and weighted tensor expansions~\eqref{eq:weighted-tensor}) together with $K[A]$-commutativity $A_j A_i - A_i A_j$ ($i < j$). We define the \emph{corrected ring of partial integral operators} to be the quotient algebra
+\[
+  \Gcorr := \bigl(\G \amalg_K K[\M]^* \amalg_K K[A]\bigr) \bigm/ I_{\mathrm{corr}}.
+\]
+\end{definition}
+
+We explicitly distinguish $I_{\mathrm{corr}}$ from the literal printed ideal $I_{\mathrm{print}}$ of~\cite{RGG2015}: as shown in Remark~\ref{rem:typos} below, the literal printed formula of Proposition~4.2 in~\cite{RGG2015} does not hold as an operator identity on $\indhier{K[x]}$, so $I_{\mathrm{print}}$ does not even admit a well-defined action on $\indhier{K[x]}$. By contrast, every generator of $I_{\mathrm{corr}}$ is a sound operator identity in every separated Rota-Baxter hierarchy:
+\begin{itemize}[leftmargin=2em]
+  \item Rules~R1, R2, R3/4, R6, R9, and $K[A]$-commutativity hold directly from the Rota-Baxter hierarchy axioms (Definition~2.3 and Lemmas~2.2 and~4.1 of~\cite{RGG2015}).
+  \item For Rule~R5, factor $M^* = (d_{i,1/M_{ij}} \widetilde{M})^* d_{i,M_{ij}}^* L_i(l)^*$ via~\eqref{eq:aux-R5} so column $j$ of $d_{i,1/M_{ij}} \widetilde{M}$ is $e_i$. Applying Lemma~4.1 of~\cite{RGG2015} (with explicit scalars $c_\mu$) yields $\sum_\mu c_\mu \gamma'_\mu (1 - E_j^*) \allowbreak (d_{i,1/M_{ij}} \widetilde{M})^* \allowbreak A_i \gamma_\mu[i\;j] d_{i,M_{ij}}^* L_i(l)^*$. Commuting $d_{i,M_{ij}}^*$ left past $\gamma_\mu[i\;j] \in \G_{(i)}$ replaces $\gamma_\mu[i\;j]$ by $\gamma_\mu[i\;j][d_{i,1/M_{ij}}]$ (keeping the transposition $[i\;j]$ intact!), and scaling $A_i d_{i,M_{ij}}^* = M_{ij}^{-1} d_{i,M_{ij}}^* A_i$ collapses $(d_{i,1/M_{ij}} \widetilde{M})^* d_{i,M_{ij}}^* = \widetilde{M}^*$, proving corrected Rule~R5 in every separated Rota-Baxter hierarchy.
+  \item For Rule~R7, commuting $L_j(w)^*$ past $A_i$ and $g(x_i)$ and using $L_i(v) L_j(w) = L_j(w) L_i(v')$ (from~\eqref{eq:aux-R7}) followed by Lemma~4.1 of~\cite{RGG2015} yields $(1 - E_j^*) \sum_\mu c_\mu A_i g(x_i) \eta'_\mu L_i(v')^* A_j \eta_\mu L_j(w)^*$ with explicit scalars $c_\mu$ preserved throughout.
+  \item For Rule~R8, multiplying Lemma~4.5 of~\cite{RGG2015} (whose auxiliary function already carries the overall factor $1/w_k$: $\frac{1}{w_k} h[e_k/w_k - e_{n+1}/w_k]$) on the right by $g(x_i) L_i(v)^*$, commuting $L_k(w')^*$ past $g(x_i) L_i(v)^*$ via $L_i(v) L_k(w') = L_k(w') L_i(v')$, and applying Lemma~4.1 of~\cite{RGG2015} to shift $x_k \mapsto x_k - v'_k x_i$ inside $\frac{1}{w_k} h[e_k/w_k - e_{n+1}/w_k]$ yields precisely $\tilde{h} = \frac{1}{w_k} h[-(v'_k/w_k) e_i + (1/w_k) e_k - (1/w_k) e_{n+1}]$ in~\eqref{eq:aux-R8} with explicit scalars $c_\mu$ retained in every summand. (In the polynomial hierarchy $\indhier{K[x]}$, the same identity is verified directly by reversing the order of integration in $\int_0^{x_i} h(s) \int_0^s g(u) f(x + (u - x_i)e_i + ws + vu)\,du\,ds$ and substituting $z = x_k + w_k s + v_k u$, $ds = dz/w_k$, which holds for every $w_k \in K^\times$ since the algebraic integral is oriented.)
+\end{itemize}
+Consequently, for every separated Rota-Baxter hierarchy $(\G,\RBint)$ over a field $K$ of characteristic~$0$, the canonical evaluation map induces a well-defined $K$-algebra homomorphism $\Phi\colon \Gcorr \to \End_K(\G)$.
+
 \begin{remark}[Two Minor Transcription Slips in Propositions~4.2 and~4.7 of~\cite{RGG2015}]
 \label{rem:typos}
-A direct symbolic check against the canonical polynomial hierarchy $\Q[x_1, x_2, x_3]$ reveals two minor transcription errors in the printed formulas of~\cite{RGG2015}:
+Direct symbolic verification against $\Q[x_1, x_2, x_3]$ identifies two minor transcription errors in the printed formulas of~\cite{RGG2015}:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item In Proposition~4.2 (Rule~5), the factor $\gamma[i\;j]_\mu d_{i, M_{ij}}^*$ in the second display of the proof equals $d_{i, M_{ij}}^* \gamma[i\;j][d_{i, 1/M_{ij}}]_\mu \in \G_{(i)}$, whereas the stated equation~(4.1) and Table~1 omit $[i\;j]$ and write $\gamma[d_{j, 1/M_{ij}}]_\mu \in \G_{(j)}$. For $j = 2$, $M = \bigl(\begin{smallmatrix} 0 & 2 \\ 1 & 3 \end{smallmatrix}\bigr)$ ($i = 1$, $M_{12} = 2$), $g(x_2) = x_2$, and $f(x_1, x_2) = x_1 x_2$, the true operator value is $\int_0^{x_2} t \cdot (2t)(x_1 + 3t)\,dt = \frac{2}{3} x_1 x_2^3 + \frac{3}{2} x_2^4$, which matches the corrected formula $\gamma[i\;j][d_{i,1/M_{ij}}]_\mu = x_1/2$ identically, whereas the verbatim printed expression $\gamma[d_{2,1/2}] = x_2/2$ evaluates to $\frac{1}{2} x_1^2 x_2^2 + x_1 x_2^3 \neq \frac{2}{3} x_1 x_2^3 + \frac{3}{2} x_2^4$.
-  \item In Proposition~4.7 (Rule~8), the displayed definition of $\tilde{h}$ prints $e_j/w_k$ instead of $e_k/w_k$ and drops the overall factor $1/w_k$ that was derived in Lemma~4.5. Restoring $e_k/w_k$ and the overall factor $1/w_k$ yields the exact identity verified both symbolically on $\Q[x_1,x_2,x_3]$ and to $50$ decimal digits in Appendix~\ref{app:repro}.
+  \item In Proposition~4.2 (Rule~5), between lines~2 and~3 of the proof in~\cite{RGG2015}, the product $\gamma_\mu[i\;j] d_{i, M_{ij}}^*$ equals $d_{i, M_{ij}}^* \gamma_\mu[i\;j][d_{i, 1/M_{ij}}]$ (where the transformed coefficient $\gamma_\mu[i\;j][d_{i,1/M_{ij}}]$ lies in $\G_{(i)}$), whereas the stated Equation~(31) and Table~1 of~\cite{RGG2015} omit $[i\;j]$ and print $\gamma[d_{j, 1/M_{ij}}]_\mu \in \G_{(j)}$. For $j = 2$, $M = \bigl(\begin{smallmatrix} 0 & 2 \\ 1 & 3 \end{smallmatrix}\bigr)$ ($i = 1$, $M_{12} = 2$), $g(x_2) = x_2$, and $f(x_1, x_2) = x_1 x_2$, the true operator value is $\int_0^{x_2} t \cdot (2t)(x_1 + 3t)\,dt = \frac{2}{3} x_1 x_2^3 + \frac{3}{2} x_2^4$, which matches the corrected coefficient $\gamma[i\;j][d_{i,1/M_{ij}}] = x_1/2$ identically, whereas the verbatim printed expression $\gamma[d_{2,1/2}] = x_2/2$ evaluates to $\frac{1}{2} x_1^2 x_2^2 + x_1 x_2^3 \neq \frac{2}{3} x_1 x_2^3 + \frac{3}{2} x_2^4$.
+  \item In Proposition~4.7 (Rule~8), the displayed formula for $\tilde{h}$ prints $e_j/w_k$ instead of $e_k/w_k$ and drops the overall factor $1/w_k$ that was derived in Lemma~4.5. Restoring $e_k/w_k$ and $1/w_k$ (with explicit tensor scalars $c_\mu$ as in~\eqref{eq:aux-R8}) yields the exact operator identity verified both symbolically on $\Q[x_1,x_2,x_3]$ and to $55$ digits in Appendix~\ref{app:repro}.
 \end{enumerate}
-To ensure that our disproof of Conjecture~4.12 is entirely substantive and never exploits typographical slips, we use the mathematically corrected Rules~5 and~8 of Table~\ref{tab:rules} throughout this paper.
 \end{remark}
 
 \section{Unconditional Disproof of Conjecture~4.12}
 \label{sec:disproof}
 
-We begin with two elementary matrix-monoid identities that hold over every commutative ring $R$ and in every dimension $n \ge 1$.
+We begin with two elementary matrix-monoid identities that hold over every commutative unital ring $R$ and in every dimension $n \ge 1$.
 
 \begin{lemma}[Matrix-Monoid Characterization of Zero Rows and Commutation]
 \label{lem:mat-monoid}
@@ -188,7 +255,7 @@ Recall from Section~4.2 of~\cite{RGG2015} that a \emph{line integrator} of index
 \[
   b \, M^* J_1 \cdots J_r, \qquad b \in \G \text{ a basis element}, \quad M \in \M(K), \quad i_1 < \cdots < i_r, \quad M_{i_1\bullet} \neq 0 \text{ if } r > 0.
 \]
-Let $\RRGG$ denote the rewrite system obtained by orienting Rules~R1 through~R9 of Table~\ref{tab:rules} from left to right (with or without the $K[A]$-ordering rule $A_j A_i \to A_i A_j$ for $i < j$).
+Let $\RRGG$ denote the rewrite system obtained by orienting Rules~R1 through~R9 of Table~\ref{tab:rules} from left to right (with or without the $K[A]$-ordering rule $A_j A_i \to A_i A_j$ for $i < j$). Note that on all witnesses below, Rule~R5 is invoked solely with $i = j$, $M_{ii} = 1$, and $g = 1$, and Rule~R7 solely with $h = g = 1$, $v = w = 0$, where the literal printed rules of~\cite{RGG2015} and the corrected rules of Table~\ref{tab:rules} coincide identically; hence Theorem~\ref{thm:disproof} holds unconditionally for both presentations.
 
 \begin{theorem}[Unconditional Disproof of Conjecture~4.12]
 \label{thm:disproof}
@@ -199,41 +266,41 @@ Let $(\G,\RBint)$ be any separated Rota-Baxter hierarchy over any field $K$ of c
     A_i E_j^* A_j \xrightarrow{\mathrm{R2}} 0, \qquad
     A_i E_j^* A_j \xrightarrow{\mathrm{R5}} E_j^* A_i A_j - (E_j E_i)^* A_i A_j \xrightarrow{\mathrm{R2}} E_j^* A_i A_j.
   \]
-  Both $0$ and $E_j^* A_i A_j$ are irreducible under $\RRGG$ (and $E_j^* A_i A_j$ is a volume integrator in the sense of Theorem~4.11 of~\cite{RGG2015}). Hence $\RRGG$ is neither locally confluent nor confluent, and $E_j^* A_i A_j = 0$ in $\G[\RBint]$.
+  Both $0$ and $E_j^* A_i A_j$ are irreducible under $\RRGG$ (and $E_j^* A_i A_j$ is a volume integrator in the sense of Theorem~4.11 of~\cite{RGG2015}). Hence $\RRGG$ is neither locally confluent nor confluent, and $E_j^* A_i A_j = 0$ in $\Gcorr$ (and in the literal quotient).
   \item \textbf{Minimal two-letter critical pair (via $K[A]$-commutativity).} For every $1 \le i < j$, when the $K[A]$-ordering rule $A_j A_i \to A_i A_j$ is included alongside Table~1, the word $A_j A_i$ reduces to $A_i A_j$ via $K[A]$-ordering and to $A_i A_j - E_j^* A_i A_j$ via Rule~R7 ($h = g = 1$, $v = w = 0$); both normal forms are irreducible under $\RRGG$ and differ by the same nonzero irreducible obstruction $E_j^* A_i A_j$.
   \item \textbf{Infinite deep zero-row obstruction family.} For every depth $r \ge 2$, every strictly increasing sequence $1 \le i_1 < \cdots < i_r$, every $k \in \{2,\dots,r\}$, every basis element $b \in \G$, every line integrators $J_s = A_{i_s} b_s(x_{i_s}) L_{i_s}(v^{(s)})^*$ ($1 \le s \le r$), and every matrix $M \in \M(K)$ satisfying
   \begin{equation}
   \label{eq:deep-zero-row}
     M_{i_1\bullet} \neq 0, \qquad M_{i_k\bullet} = 0, \qquad v^{(1)}_{i_k} = v^{(2)}_{i_k} = \cdots = v^{(k-1)}_{i_k} = 0,
   \end{equation}
-  the word $K := b \, M^* J_1 \cdots J_r$ is an irreducible volume integrator under $\RRGG$, yet $K = 0$ in the quotient algebra $\G[\RBint]$ (derived solely from Rules~R1, R2, and~R5 and the matrix-monoid identities of Lemma~\ref{lem:mat-monoid}). In particular, Conjecture~4.12 of~\cite{RGG2015} is false, and the volume integrators of Theorem~4.11 never form a $K$-basis of $\G[\RBint]$.
+  the word $K := b \, M^* J_1 \cdots J_r$ is an irreducible volume integrator under $\RRGG$, yet $K = 0$ in the quotient algebra $\Gcorr$ (and in the literal quotient, derived solely from Rules~R1, R2, and equal-pivot Rule~R5 together with Lemma~\ref{lem:mat-monoid}). In particular, Conjecture~4.12 of~\cite{RGG2015} is false, and the volume integrators of Theorem~4.11 never form a $K$-basis.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\emph{Part~(a).} Fix $1 \le i < j$. Because row $j$ of $E_j$ is zero, Rule~R2 applies to the suffix $E_j^* A_j$ of $W_{i,j} = A_i E_j^* A_j$, giving $W_{i,j} \to_{\mathrm{R2}} 0$. On the other hand, $E_j$ is not an eliminant $L_i(v)$ because $(E_j)_{jj} = 0 \neq 1$. Column $i$ of $E_j$ equals $e_i$ (as $i \neq j$), so the first nonzero entry in column $i$ is $(E_j)_{ii} = 1$, yielding $l = 0$, $L_i(l) = I$, and $\tilde{M} = E_j$. Applying Rule~R5 (with $g = 1$) to the prefix $A_i E_j^*$ gives
+\emph{Part~(a).} Fix $1 \le i < j$. Because row $j$ of $E_j$ is zero, Rule~R2 applies to the suffix $E_j^* A_j$ of $W_{i,j} = A_i E_j^* A_j$, giving $W_{i,j} \to_{\mathrm{R2}} 0$. On the other hand, $E_j$ is not an eliminant $L_i(v)$ because $(E_j)_{jj} = 0 \neq 1$. Column $i$ of $E_j$ equals $e_i$ (as $i \neq j$), so the first nonzero entry in column $i$ is $(E_j)_{ii} = 1$, yielding $l = 0$, $L_i(l) = I$, and $\widetilde{M} = E_j$. Applying Rule~R5 (with $g = 1$ and pivot row $i = j_{\mathrm{int}}$) to the prefix $A_i E_j^*$ gives
 \[
   A_i E_j^* A_j \xrightarrow{\mathrm{R5}} (1 - E_i^*) E_j^* A_i A_j = E_j^* A_i A_j - (E_j E_i)^* A_i A_j,
 \]
-using contravariance $E_i^* E_j^* = (E_j E_i)^*$. Since row $i$ of $E_j E_i$ is zero, Rule~R2 annihilates $(E_j E_i)^* A_i A_j$, leaving $E_j^* A_i A_j$. We check every rule of Table~\ref{tab:rules} on $E_j^* A_i A_j$: no coefficient token follows $E_j^*$, $A_i$, or $A_j$ (so R1 and R3/4 do not apply); $(E_j)_{i\bullet} = e_i^T \neq 0$ (so R2 does not apply); no matrix follows $A_i$ or $A_j$ (so R5 and R6 do not apply); and $i < j$ is strictly increasing (so R7, R8, R9, and $K[A]$-ordering do not apply). Thus $E_j^* A_i A_j$ is an irreducible volume integrator distinct from the irreducible normal form $0$, proving that $\RRGG$ is neither locally confluent nor confluent and that $E_j^* A_i A_j = 0$ in $\G[\RBint]$.
+using contravariance $E_i^* E_j^* = (E_j E_i)^*$. Since row $i$ of $E_j E_i$ is zero, Rule~R2 annihilates $(E_j E_i)^* A_i A_j$, leaving $E_j^* A_i A_j$. We check every rule of Table~\ref{tab:rules} on $E_j^* A_i A_j$: no coefficient token follows $E_j^*$, $A_i$, or $A_j$ (so R1 and R3/4 do not apply); $(E_j)_{i\bullet} = e_i^T \neq 0$ (so R2 does not apply); no matrix follows $A_i$ or $A_j$ (so R5 and R6 do not apply); and $i < j$ is strictly increasing (so R7, R8, R9, and $K[A]$-ordering do not apply). Moreover, the only reduction available from the one-step descendant $E_j^* A_i A_j - (E_j E_i)^* A_i A_j$ is Rule~R2 on the second summand, leaving $E_j^* A_i A_j$ irreducible, while the other one-step descendant $0$ is already irreducible. Thus $\RRGG$ is neither locally confluent nor confluent, and $E_j^* A_i A_j = 0$ in $\Gcorr$.
 
 \emph{Part~(b).} For $1 \le i < j$, Rule~R7 with $h = g = 1$ and $v = w = 0$ gives $A_j A_i \to (1 - E_j^*) A_i A_j = A_i A_j - E_j^* A_i A_j$, whereas the $K[A]$-ordering rule of Section~4.2 of~\cite{RGG2015} gives $A_j A_i \to A_i A_j$. Both $A_i A_j$ and $E_j^* A_i A_j$ are irreducible under $\RRGG$, so the two reductions terminate at distinct normal forms differing by $E_j^* A_i A_j$.
 
-\emph{Part~(c).} Let $K = b M^* J_1 \cdots J_r$ satisfy~\eqref{eq:deep-zero-row}. Because $M_{i_1\bullet} \neq 0$ and $i_1 < \cdots < i_r$, every line integrator $J_s$ has $b_s(x_{i_s}) \in \G_{(i_s)}$ and $L_{i_s}(v^{(s)})$ in eliminant form, so no rule among R1 through R9 (nor $K[A]$-ordering) matches any subword of $K$; thus $K$ is an irreducible volume integrator of Theorem~4.11. Yet in the quotient algebra $\G[\RBint]$, we deduce $K = 0$ directly as follows:
+\emph{Part~(c).} Let $K = b M^* J_1 \cdots J_r$ satisfy~\eqref{eq:deep-zero-row}. Because $M_{i_1\bullet} \neq 0$ and $i_1 < \cdots < i_r$, every line integrator $J_s$ has $b_s(x_{i_s}) \in \G_{(i_s)}$ and $L_{i_s}(v^{(s)})$ in eliminant form, so no rule among R1 through R9 (nor $K[A]$-ordering) matches any subword of $K$; thus $K$ is an irreducible volume integrator of Theorem~4.11. Yet in $\Gcorr$, we deduce $K = 0$ directly as follows:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
   \item Since $M_{i_k\bullet} = 0$, Lemma~\ref{lem:mat-monoid}(a) gives $M = E_{i_k} M$, hence $M^* = M^* E_{i_k}^*$ in $K[\M]^*$.
-  \item For every $s \in \{1,\dots,k-1\}$, since $i_s < i_k$, the exact Rule~R5 plus Rule~R2 calculation of part~(a) yields $A_{i_s} E_{i_k}^* = E_{i_k}^* A_{i_s}$ in $\G[\RBint]$.
+  \item For every $s \in \{1,\dots,k-1\}$, since $i_s < i_k$, the exact Rule~R5 plus Rule~R2 calculation of part~(a) yields $A_{i_s} E_{i_k}^* = E_{i_k}^* A_{i_s}$ in $\Gcorr$.
   \item For every $s \in \{1,\dots,k-1\}$, since $b_s(x_{i_s}) \in \G_{(i_s)}$ depends only on $x_{i_s}$ and $i_s \neq i_k$, Rule~R1 gives $E_{i_k}^* b_s(x_{i_s}) = b_s(x_{i_s})[E_{i_k}] E_{i_k}^* = b_s(x_{i_s}) E_{i_k}^*$.
   \item For every $s \in \{1,\dots,k-1\}$, since $v^{(s)}_{i_k} = 0$, Lemma~\ref{lem:mat-monoid}(b) gives $E_{i_k} L_{i_s}(v^{(s)}) = L_{i_s}(v^{(s)}) E_{i_k}$, hence $E_{i_k}^* L_{i_s}(v^{(s)})^* = L_{i_s}(v^{(s)})^* E_{i_k}^*$ in $K[\M]^*$.
 \end{enumerate}
-Combining (2), (3), and (4) shows that $E_{i_k}^* J_s = J_s E_{i_k}^*$ in $\G[\RBint]$ for every $1 \le s < k$. Therefore,
+Combining (2), (3), and (4) shows that $E_{i_k}^* J_s = J_s E_{i_k}^*$ in $\Gcorr$ for every $1 \le s < k$. Therefore,
 \[
   b \, M^* J_1 \cdots J_r
   = b \, M^* E_{i_k}^* J_1 \cdots J_{k-1} J_k \cdots J_r
   = b \, M^* J_1 \cdots J_{k-1} (E_{i_k}^* A_{i_k}) b_k(x_{i_k}) L_{i_k}(v^{(k)})^* \cdots J_r
   = 0
 \]
-in $\G[\RBint]$, because $E_{i_k}^* A_{i_k} = 0$ by Rule~R2.
+in $\Gcorr$, because $E_{i_k}^* A_{i_k} = 0$ by Rule~R2.
 \end{proof}
 
 \begin{figure}[t]
@@ -245,23 +312,23 @@ in $\G[\RBint]$, because $E_{i_k}^* A_{i_k} = 0$ by Rule~R2.
 
 \begin{remark}[Sharpness of the Deep Zero-Row Condition~\eqref{eq:deep-zero-row}]
 \label{rem:sharpness}
-The condition $v^{(s)}_{i_k} = 0$ for all $1 \le s < k$ cannot be relaxed. For $r = 2$, $i_1 = 1 < i_2 = 2$, $M = E_2$, and $v^{(1)}_2 = c \neq 0$, the volume integrator $E_2^* A_1 L_1(c)^* A_2$ acts on $f(x_1, x_2) \in K[x_1, x_2]$ by
+The coupling hypothesis $v^{(s)}_{i_k} = 0$ for all $1 \le s < k$ cannot be dropped. For $r = 2$, $i_1 = 1 < i_2 = 2$, $M = E_2$, and $v^{(1)}_2 = c \neq 0$, the volume integrator $E_2^* A_1 L_1(c)^* A_2$ acts on $f(x_1, x_2) \in K[x_1, x_2]$ by
 \[
   \bigl(E_2^* A_1 L_1(c)^* A_2 f\bigr)(x_1, x_2) = \int_0^{x_1} \int_0^{c t_1} f(t_1, t_2)\,dt_2\,dt_1,
 \]
-which evaluates on $f(x_1, x_2) = x_1 x_2$ to $\frac{c^2}{8} x_1^4 \neq 0$. Thus $R_{2^*}$ annihilates precisely the vanishing volume integrators and no others (as confirmed unconditionally in Theorem~\ref{thm:complete-repair}).
+which evaluates on $f(x_1, x_2) = x_1 x_2$ to $\frac{c^2}{8} x_1^4 \neq 0$ (since $\charK(K) = 0$). For the canonical polynomial hierarchy $\G = \indhier{K[x]}$, Theorem~\ref{thm:complete-repair}(a) establishes that $R_{2^*}$ identifies precisely every vanishing volume integrator and no others.
 \end{remark}
 
-\section{Refutation of the Stated Term Order in Theorem~4.10 and Complete Termination Repair}
+\section{Refutation of the Stated Term Order in Theorem~4.10 and Contextual Termination Repair}
 \label{sec:termination}
 
-Before proving convergence of the completed system, we examine the termination proof in Theorem~4.10 of~\cite{RGG2015}. For a word $W = w_0 A_{i_1} w_1 \cdots A_{i_r} w_r$ with segments $w_k$ free of $A$-tokens (and $i_0 := 0$),~\cite{RGG2015} defines $N(w_k)$ to be the total number of nonzero entries $M_{r, i_k}$ with $r < i_k$ and nonunit diagonal entries $M_{i_k, i_k}$ across all matrix tokens $M^*$ in $w_k$, compares segments lexicographically via $(N(w_k), -i_k, \sigma(w_k))$ (where $\sigma$ is a graded lexicographic partial order with $g < M^*$ for $M \neq I$ and no order imposed among distinct non-identity matrices), and compares words graded-lexicographically on $(w_r, \dots, w_1, w_0)$.
+Before proving convergence of the completed system on $\indhier{K[x]}$, we examine the termination proof in Theorem~4.10 of~\cite{RGG2015}. For a word $W = w_0 A_{i_1} w_1 \cdots A_{i_r} w_r$ with segments $w_k$ free of $A$-tokens (and $i_0 := 0$),~\cite{RGG2015} defines $N(w_k)$ to be the total number of nonzero entries $M_{r, i_k}$ with $r < i_k$ and nonunit diagonal entries $M_{i_k, i_k}$ across all matrix tokens $M^*$ in $w_k$, compares segments lexicographically via $(N(w_k), -i_k, \sigma(w_k))$ (where $\sigma$ is a graded lexicographic partial order with $g < M^*$ for $M \neq I$ and no order imposed among distinct non-identity matrices), and compares words graded-lexicographically on $(w_r, \dots, w_1, w_0)$.
 
-We define the \emph{completed reduction system} $\RRGGs$ over any separated Rota-Baxter hierarchy $(\G,\RBint)$ over a field $K$ of characteristic~$0$ by:
+We define the \emph{completed maximally matched reduction system} $\RRGGs$ over any separated Rota-Baxter hierarchy $(\G,\RBint)$ over a field $K$ of characteristic~$0$ by:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item taking Rules~R1, R3/4, R5 (corrected), R6, R7, R8 (corrected), and R9 of Table~\ref{tab:rules};
+  \item taking the corrected Rules~R1, R3/4, R5, R6, R7, R8, and R9 of Table~\ref{tab:rules} (using explicit definitions~\eqref{eq:aux-R5}, \eqref{eq:aux-R7}, and~\eqref{eq:aux-R8} and weighted tensor expansions~\eqref{eq:weighted-tensor});
   \item replacing Rule~R2 by the \emph{deep zero-row annihilation rule} $R_{2^*}$ of Table~\ref{tab:rules} (which subsumes Rule~R2 as the case $k = 1$);
-  \item enforcing \emph{maximal line-integrator matching} in Rules~R7 and~R8: a match $A_j h(x_j) L_j(w)^* \allowbreak A_i g(x_i) L_i(v)^*$ absorbs the complete coefficient token $g \in \G_{(i)}$ immediately following $A_i$ (so Rules~R7 and~R8 do not split a coefficient $g \notin \G_{(i)}$ before Rule~R3/4 acts) and absorbs any immediately following eliminant $L_i(v)^*$;
+  \item enforcing \emph{maximal line-integrator matching with R3/4 blocking} in Rules~R7 and~R8: a match $A_j h(x_j) L_j(w)^* \allowbreak A_i g(x_i) L_i(v)^*$ (with $i < j$ for R7, or $j = i$ and $w \neq 0$ for R8) is \emph{blocked} whenever the token immediately following $A_i$ is a coefficient $g \notin \G_{(i)}$ (so Rule~R3/4 must normalize $A_i g$ first; for instance, $A_2 A_1 x_2 L_1(1)^*$ cannot match $A_2 A_1$ alone under R7), and when admissible it absorbs the complete coefficient token $g \in \G_{(i)}$ (if present) and any immediately following eliminant $L_i(v)^*$ (if present);
   \item omitting $K[A]$-commutativity ($A_j A_i \to A_i A_j$) as a separate rule, because Rule~R7 followed by $R_{2^*}$ already yields $A_j A_i \to_{\mathrm{R7}} A_i A_j - E_j^* A_i A_j \to_{R_{2^*}} A_i A_j$.
 \end{enumerate}
 
@@ -272,21 +339,22 @@ A volume integrator $K = b M^* J_1 \cdots J_r$ ($i_1 < \cdots < i_r$, $J_s = A_{
 \end{equation}
 We write $\Badm$ for the set of all $R_{2^*}$-admissible volume integrators. Note that for $k = 1$, condition~\eqref{eq:admissible} reduces to $M_{i_1\bullet} \neq 0$; for $r = 0$, every $b M^*$ is in $\Badm$.
 
-\begin{theorem}[Term-Order Critique and Repaired Well-Founded Termination]
+\begin{theorem}[Term-Order Critique and Contextual Well-Founded Termination]
 \label{thm:termination}
 Let $(\G,\RBint)$ be any separated Rota-Baxter hierarchy over any field $K$ of characteristic~$0$.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
   \item \textbf{Failure of the stated term order in Theorem~4.10 of~\cite{RGG2015}.}
   \begin{enumerate}[label=(\roman*)]
-    \item \emph{Rule~5 orientation failure:} For $j = 1$ and $M = \bigl(\begin{smallmatrix} 1 & 0 \\ 1 & 2 \end{smallmatrix}\bigr) \in \M_2(K)$, the matrix $M$ is not of the form $L_1(v)$ (as $M_{22} = 2 \neq 1$), so Rule~R5 applies to $W = A_1 M^*$, yielding $U = \tilde{M}^* A_1 L_1(1)^*$ (with $\tilde{M} = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & 2 \end{smallmatrix}\bigr)$) as a right-hand monomial. Yet $N(M^*) = 0 = N(L_1(1)^*)$ (there is no $r < 1$ and $M_{11} = 1$), and $M^*, L_1(1)^*$ are incomparable under $\sigma$; hence $W \not> U$ under the stated order of~\cite{RGG2015}.
+    \item \emph{Rule~5 orientation failure:} For $j = 1$ and $M = \bigl(\begin{smallmatrix} 1 & 0 \\ 1 & 2 \end{smallmatrix}\bigr) \in \M_2(K)$, the matrix $M$ is not of the form $L_1(v)$ (as $M_{22} = 2 \neq 1$), so Rule~R5 applies to $W = A_1 M^*$, yielding $U = \widetilde{M}^* A_1 L_1(1)^*$ (with $\widetilde{M} = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & 2 \end{smallmatrix}\bigr)$) as a right-hand monomial. Yet $N(M^*) = 0 = N(L_1(1)^*)$ (there is no $r < 1$ and $M_{11} = 1$), and $M^*, L_1(1)^*$ are incomparable under $\sigma$; hence $W \not> U$ under the stated order of~\cite{RGG2015}.
     \item \emph{Failure of multiplicative compatibility:} Let $W = A_2 A_1$, $U = A_1 A_2$, and $V = T_1(1)^* = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)^*$. Under the stated order of~\cite{RGG2015}, $W > U$ (as $-1 > -2$ on the rightmost segment), yet in $W V = A_2 A_1 T_1(1)^*$ we have $N(T_1(1)^* \text{ wrt } 1) = 0$ whereas in $U V = A_1 A_2 T_1(1)^*$ we have $N(T_1(1)^* \text{ wrt } 2) = 1$, giving $W V < U V$. Thus $>$ is not a monoid term order.
+    \item \emph{Failure of well-foundedness without a support bound:} Because segment comparison uses negated integration indices $-i_k$, the stated order admits the infinite descending chain $A_1 > A_2 > A_3 > \cdots$ over the unbounded alphabet $\N$.
   \end{enumerate}
-  \item \textbf{Genuine termination of $\RRGGs$ via the measure $\Psi_n$.}
-  For any word $W = w_0 A_{i_1} w_1 \cdots A_{i_r} w_r$ whose matrices, coefficients, and integration indices are supported in $\{1,\dots,n\}$, every rewrite step $W \to \sum_\alpha c_\alpha W_\alpha$ in $\RRGGs$ preserves support in $\{1,\dots,n\}$ and strictly decreases the well-founded natural-number lexicographic measure
+  \item \textbf{Genuine termination of $\RRGGs$ via the contextual measure $\Psi_n$.}
+  For any normalized word $W = w_0 A_{i_1} w_1 \cdots A_{i_r} w_r$ whose matrices, coefficients, and integration indices are supported in $\{1,\dots,n\}$, every rewrite step $W \to \sum_\alpha c_\alpha W_\alpha$ in $\RRGGs$ preserves support in $\{1,\dots,n\}$ and strictly decreases the well-founded natural-number lexicographic measure
   \[
     \Psi_n(W) := \bigl(\, r,\; \Phi_r(W),\; \Phi_{r-1}(W),\; \dots,\; \Phi_1(W),\; \Phi_0(W) \,\bigr)
   \]
-  on every output monomial $W_\alpha$, where for $1 \le s \le r$,
+  on every surviving output monomial $W_\alpha$, where for $1 \le s \le r$,
   \[
     \Phi_s(W) := \bigl(\, \nu(w_s, i_s),\; n - i_s,\; \len(w_s),\; \inv(w_s),\; \bad(w_s, i_s) \,\bigr) \in \N_0^5,
   \]
@@ -297,22 +365,22 @@ Let $(\G,\RBint)$ be any separated Rota-Baxter hierarchy over any field $K$ of c
     \item $\inv(w_s)$ is the number of pairs $(a,b)$ with $a < b$ in $w_s$ such that position $a$ is a matrix token and position $b$ is a coefficient token;
     \item $\bad(w_s, i_s) \in \{0,1\}$ equals $1$ iff $w_s$ begins with a coefficient token $g \notin \G_{(i_s)}$.
   \end{itemize}
-  Consequently, $\RRGGs$ is Noetherian, and every element of $\G[\RBint]$ reduces in finitely many $\RRGGs$-steps to a $K$-linear combination of $R_{2^*}$-admissible volume integrators in $\Badm$.
+  By the multiset extension $\Psi_n^{\mathrm{mul}}$ of $\Psi_n$~\cite{DershowitzManna1979}, $\RRGGs$ is Noetherian on all finite $K$-linear combinations, and every element of $\Gcorr$ reduces in finitely many $\RRGGs$-steps to a $K$-linear combination of $R_{2^*}$-admissible volume integrators in $\Badm$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\emph{Part~(a)} follows immediately from the two explicit computations stated in~(i) and~(ii). (In~(i), the same failure occurs for $M = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ with $g(x_1) = x_1$, where both $w_1 = x_1 M^*$ and $u_1 = x_1 L_1(1)^*$ have length $2$, $N = 0$, and index $1$.)
+\emph{Part~(a)} follows immediately from the explicit computations in~(i), (ii), and~(iii). (In~(i), the same failure occurs for $M = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ with $g(x_1) = x_1$, where both $w_1 = x_1 M^*$ and $u_1 = x_1 L_1(1)^*$ have length $2$, $N = 0$, and index $1$.)
 
-\emph{Part~(b).} First observe that every rule in Table~\ref{tab:rules} preserves support in $\{1,\dots,n\}$: for Rules~R1, $R_{2^*}$, R3/4, R5, R6, R7, and R9 this is immediate, while in Rule~R8 we have $k = \min\{m > i \mid w_m \neq 0\} \le n$ and $\chi''[k\;n+1]_\mu \in \G_{(k)} \subseteq \G_n$. Thus $n - i_s \in \N_0$ throughout every reduction sequence starting from $W$. Because each component of $\Psi_n(W)$ lies in $\N_0$, the lexicographic order on fixed-$r$ tuples $(\Phi_r, \dots, \Phi_1, \Phi_0)$ is well-founded (and indeed formalized without axioms in Lean~4 as \texttt{psi\_measure\_well\_founded}), so $\Psi_n$ takes values in a well-founded partial order.
+\emph{Part~(b).} First observe that every rule in Table~\ref{tab:rules} preserves support in $\{1,\dots,n\}$: for Rules~R1, $R_{2^*}$, R3/4, R5, R6, R7, and R9 this is immediate, while in Rule~R8 we have $k = \min\{m > i \mid w_m \neq 0\} \le n$ and $\chi''_\mu[k\;n+1] \in \G_{(k)} \subseteq \G_n$. Thus $n - i_s \in \N_0$ throughout every reduction sequence starting from $W$. Because each component of $\Psi_n(W)$ lies in $\N_0$, the lexicographic order on fixed-$r$ tuples $(\Phi_r, \dots, \Phi_1, \Phi_0)$ is well-founded (as verified abstractly in Lean~4 by \texttt{psi\_measure\_well\_founded}), so $\Psi_n$ takes values in a well-founded partial order.
 
-We verify $\Psi_n(W_\alpha) < \Psi_n(W)$ for every rule applied in an arbitrary context $P \cdot (\text{LHS}) \cdot Q$ to $W = w_0 A_{i_1} w_1 \cdots A_{i_r} w_r$:
+We verify $\Psi_n(W_\alpha) < \Psi_n(W)$ for every rule applied in an arbitrary context $P \cdot (\text{LHS}) \cdot Q$ to a normalized word $W = w_0 A_{i_1} w_1 \cdots A_{i_r} w_r$:
 \begin{itemize}[leftmargin=1.8em]
   \item \textbf{Rules~R6, R9, and $R_{2^*}$:} Rule~$R_{2^*}$ eliminates the word altogether; Rules~R6 and~R9 strictly decrease the integrator count $r$ to $r - 1$.
-  \item \textbf{Rule~R1 ($M_a^* g \to g[M_a] M_a^*$ inside $w_s$):} The count $r$ and all segments $w_{s'}$ ($s' > s$) are unchanged. After expanding $g[M_a]$ in the basis, each surviving output monomial has either fewer matrix tokens (if $M_a^*$ merges with an adjacent matrix $M_{a+1}^*$ when $g[M_a] \in K^\times$ or merges into $w_s$ to the left of $M_a^*$, in which case $m' = m - 1$ gives $\nu' \le m - 1 \le \nu$ and $\len(w'_s) < \len(w_s)$), or the same matrix tokens in the same order (leaving $\nu$ and $n - i_s$ unchanged, $\len(w'_s) \le \len(w_s)$, and strictly decreasing $\inv(w_s)$ by at least~$1$). Thus $\Phi_s$ strictly decreases.
-  \item \textbf{Rule~R3/4 ($A_{i_s} g \to \sum_\mu g'_\mu A_{i_s} g_{i_s,\mu}$ at $A_{i_s}$):} The count $r$ and all $w_{s'}$ ($s' > s$) are unchanged; the matrices in $w_s$ and index $i_s$ are unchanged, so $\nu$ and $n - i_s$ are unchanged. For each output monomial, either $g_{i_s,\mu} = 1$ (dropping $\len(w_s)$ by~$1$) or $g_{i_s,\mu} \in \G_{(i_s)} \setminus K$ (preserving $\len(w_s)$ and $\inv(w_s)$, while $\bad(w_s, i_s)$ drops from $1$ to $0$). Thus $\Phi_s$ strictly decreases.
-  \item \textbf{Rule~R5 ($A_j g(x_j) M_1^* u \to \cdots \tilde{M}_1^* A_i \gamma L_i(l)^* u$ at $A_{i_s}$, $j = i_s$, $M_1 \neq L_j(v)$):} The count $r$ and all $w_{s'}$ ($s' > s$) are unchanged. Because $M_1$ is the leftmost matrix token in $w_s$ and $M_1 \neq L_j(v)$, we have $\mathbf{1}_{\mathrm{elim}}(w_s, j) = 0$ and hence $\nu(w_s, j) = m(w_s)$. In the output segment $w'_s = \gamma L_i(l)^* u$ (recall $u$ cannot begin with a matrix token because adjacent matrices in $w_s$ were already multiplied), either $l = 0$ (so $m(w'_s) = m(w_s) - 1$ and $\nu(w'_s, i) \le m(w_s) - 1 < \nu(w_s, j)$) or $l \neq 0$ (so $m(w'_s) = m(w_s)$ and the leftmost matrix token of $w'_s$ is $L_i(l)^*$, giving $\mathbf{1}_{\mathrm{elim}}(w'_s, i) = 1$ and $\nu(w'_s, i) = m(w_s) - 1 < \nu(w_s, j)$). Since $\nu$ is the first component of $\Phi_s$, $\Phi_s$ strictly decreases regardless of $i$ and of any changes in $w_{s-1}$.
-  \item \textbf{Rule~R7 ($A_j h(x_j) L_j(w)^* A_i g(x_i) L_i(v)^*$ at positions $(s-1, s)$ with $i < j$):} The count $r$ and all $w_{s'}$ ($s' > s$) are unchanged. At position $s$, the index changes from $i_s = i$ to $i'_s = j > i$, so $n - j < n - i$. By maximal line-integrator matching, the coefficient immediately after $A_i$ is $g(x_i) \in \G_{(i)}$ (no unabsorbed coefficient follows $g$), so the token following $g(x_i)$ in $w_s$, if any, is a matrix token $M_1^*$.
+  \item \textbf{Rule~R1 ($M_a^* g \to g[M_a] M_a^*$ inside $w_s$):} The count $r$ and all segments $w_{s'}$ ($s' > s$) are unchanged. After expanding $g[M_a]$ in the basis, each surviving output monomial has either fewer matrix tokens (if $M_a^*$ merges with an adjacent matrix token when $g[M_a] \in K^\times$ or merges to the left, in which case $m' \le m - 1$ gives $\nu' \le m' \le m - 1 \le \nu$ and $\len(w'_s) < \len(w_s)$), or the same matrix tokens in the same order (leaving $\nu$ and $n - i_s$ unchanged, $\len(w'_s) \le \len(w_s)$, and strictly decreasing $\inv(w_s)$ by at least~$1$). Thus $\Phi_s$ strictly decreases.
+  \item \textbf{Rule~R3/4 ($A_{i_s} g \to \sum_\mu c_\mu g'_\mu A_{i_s} g_{i_s,\mu}$ at $A_{i_s}$):} The count $r$ and all $w_{s'}$ ($s' > s$) are unchanged; the matrices in $w_s$ and index $i_s$ are unchanged, so $\nu$ and $n - i_s$ are unchanged. For each output monomial, either $g_{i_s,\mu} = 1$ (dropping $\len(w_s)$ by~$1$) or $g_{i_s,\mu} \in \G_{(i_s)} \setminus K$ (preserving $\len(w_s)$ and $\inv(w_s)$, while $\bad(w_s, i_s)$ drops from $1$ to $0$). Thus $\Phi_s$ strictly decreases.
+  \item \textbf{Rule~R5 ($A_j g(x_j) M_1^* u \to \cdots \widetilde{M}_1^* A_i \gamma_\mu[i\;j][d_{i,1/M_{ij}}] L_i(l)^* u$ at $A_{i_s}$, $j = i_s$, $M_1 \neq L_j(v)$):} The count $r$ and all $w_{s'}$ ($s' > s$) are unchanged. Because $M_1$ is the leftmost matrix token in $w_s$ and $M_1 \neq L_j(v)$, we have $\mathbf{1}_{\mathrm{elim}}(w_s, j) = 0$ and hence $\nu(w_s, j) = m(w_s)$. In the output segment $w'_s = \gamma_\mu[i\;j][d_{i,1/M_{ij}}] L_i(l)^* u$ (where $u$ cannot begin with a matrix token because adjacent matrices in $w_s$ were already multiplied), either $l = 0$ (so $m(w'_s) = m(w_s) - 1$ and $\nu(w'_s, i) \le m(w_s) - 1 < \nu(w_s, j)$) or $l \neq 0$ (so $m(w'_s) = m(w_s)$ and the leftmost matrix token of $w'_s$ is $L_i(l)^*$, giving $\mathbf{1}_{\mathrm{elim}}(w'_s, i) = 1$ and $\nu(w'_s, i) = m(w_s) - 1 < \nu(w_s, j)$). Since $\nu$ is the first component of $\Phi_s$, $\Phi_s$ strictly decreases regardless of $i$ and of any changes in $w_{s-1}$.
+  \item \textbf{Rule~R7 ($A_j h(x_j) L_j(w)^* A_i g(x_i) L_i(v)^*$ at positions $(s-1, s)$ with $i < j$):} The count $r$ and all $w_{s'}$ ($s' > s$) are unchanged. At position $s$, the index changes from $i_s = i$ to $i'_s = j > i$, so $n - j < n - i$. By maximal line-integrator matching with R3/4 blocking, the coefficient immediately after $A_i$ (if any) lies in $\G_{(i)}$ and is fully absorbed into $g(x_i)$, so the token following $g(x_i)$ in $w_s$, if any, is a matrix token $M_1^*$.
     \begin{itemize}
       \item If $M_1 = L_i(v)$ ($v \neq 0$), then $M_1^*$ is absorbed into the redex and $\nu(w_s, i) = m(w_s) - 1$. After R7, if $w = 0$ then $m(w'_s) = m(w_s) - 1$, giving $\nu(w'_s, j) \le m(w_s) - 1 = \nu(w_s, i)$; if $w \neq 0$ then $m(w'_s) = m(w_s)$ and the leftmost matrix token in $w'_s$ is $L_j(w)^*$, giving $\nu(w'_s, j) = m(w_s) - 1 = \nu(w_s, i)$.
       \item If $w_s$ has no $L_i(v)^*$ ($v = 0$), then $\nu(w_s, i) = m(w_s)$. If $w = 0$, then $m(w'_s) = m(w_s)$ so $\nu(w'_s, j) \le \nu(w_s, i)$. If $w \neq 0$ and $m(w_s) = 0$, then $w'_s$ has the single matrix token $L_j(w)^*$, giving $\nu(w'_s, j) = 1 - 1 = 0 = \nu(w_s, i)$. If $w \neq 0$ and $m(w_s) \ge 1$, then $L_j(w)^*$ lands immediately adjacent to $M_1^*$ and multiplies contravariantly into $(M_1 L_j(w))^*$, so $m(w'_s) \le m(w_s)$ and $\nu(w'_s, j) \le m(w_s) = \nu(w_s, i)$.
@@ -320,19 +388,25 @@ We verify $\Psi_n(W_\alpha) < \Psi_n(W)$ for every rule applied in an arbitrary 
     In every subcase, $\nu(w'_s, j) \le \nu(w_s, i)$ and $n - j < n - i$, so $\Phi_s$ strictly decreases.
   \item \textbf{Rule~R8 ($A_i h(x_i) L_i(w)^* A_i g(x_i) L_i(v)^*$ at positions $(s-1, s)$ with $w \neq 0$):} Identical to Rule~R7 with $j$ replaced by $k = \min\{m > i \mid w_m \neq 0\} > i$ and $L_j(w)^*$ replaced by $L_k(w')^*$: in every subcase $\nu(w'_s, k) \le \nu(w_s, i)$ and $n - k < n - i$, so $\Phi_s$ strictly decreases.
 \end{itemize}
-Hence every $\RRGGs$-reduction terminates in finitely many steps. Any irreducible word has no R1, R3/4, R5, R6, R7, R8, R9, or $R_{2^*}$ redex, and therefore must be a $R_{2^*}$-admissible volume integrator in $\Badm$.
+Finally, for any finite $K$-linear combination $f = \sum_{t=1}^m c_t W_t$ supported in $\{1,\dots,n\}$, associate the finite multiset $\Psi_n^{\mathrm{mul}}(f) := \{\!\!\{ \Psi_n(W_t) \mid 1 \le t \le m \}\!\!\}$. Each $\RRGGs$-step replaces a single monomial $W_{t_0}$ by a finite (possibly empty) family of monomials each strictly smaller than $W_{t_0}$ under $\Psi_n$, and any subsequent cancellation of like terms only deletes elements from the multiset. By the Dershowitz-Manna multiset ordering theorem~\cite{DershowitzManna1979}, $\Psi_n^{\mathrm{mul}}$ is well-founded and strictly decreases at every step; hence $\RRGGs$ is Noetherian on $\mathcal{A}_{\mathrm{free}}$. Any irreducible word has no R1, R3/4, R5, R6, R7, R8, R9, or $R_{2^*}$ redex, and therefore belongs to $\Badm$.
 \end{proof}
 
-\section{Exact Basis, Convergence, Gr\"obner-Shirshov Basis, and Faithfulness on \texorpdfstring{$\indhier{K[x]}$}{H(K[x])}}
+We emphasize why $\RRGGs$ is a \emph{contextual reduction system} rather than a conventional global-monomial-order Gr\"obner-Shirshov basis in the sense of~\cite{BokutChen2014}. First, $\Psi_n$ itself is not multiplicatively compatible (for $n = 2$, $W = A_2 A_1$, $U = A_1 A_2$, $V = L_1(1)^*$, we have $\Psi_2(W) > \Psi_2(U)$ yet $\nu(w_2, 1) = 0 < 1 = \nu(u_2, 2)$, giving $\Psi_2(WV) < \Psi_2(UV)$), which is harmless because Theorem~\ref{thm:termination}(b) checks descent directly in arbitrary contexts $P \cdot (\text{LHS}) \cdot Q$. Second, Rule~R8 itself imposes a structural obstruction to any global multiplicatively compatible total well-order on the free monoid: taking $h = g = 1$, $v = 0$, and $w = e_k$ ($1 \le i < k$) in Rule~R8 produces the allowed maximal match
+\[
+  A_i L_i(e_k)^* A_i \longrightarrow L_i(e_k)^* A_i A_k - A_i L_i(e_k)^* A_k.
+\]
+Any total multiplicatively compatible order orienting this rule requires $A_i L_i(e_k)^* A_i > A_i L_i(e_k)^* A_k$, hence $A_i > A_k$ by left cancellation, yielding an infinite descending chain $A_1 > A_2 > A_3 > \cdots$. Moreover, maximal matching with R3/4 blocking makes rule applicability context-dependent. In Section~\ref{sec:main-proof}, we bypass global monomial orderings altogether and establish convergence of $\RRGGs$ on $\indhier{K[x]}$ directly from contextual Noetherianity plus $K$-linear independence of $\Badm$, in the same spirit as basis-free normal-form frameworks for operator algebras~\cite{HosseinPoor2018,GaoGuoRosenkranz2018}.
+
+\section{Exact Basis, Convergence, Unique Normal Forms, and Faithfulness on \texorpdfstring{$\indhier{K[x]}$}{H(K[x])}}
 \label{sec:main-proof}
 
-We now specialize to the canonical polynomial separated Rota-Baxter hierarchy $\G = \indhier{K[x]} = K[x_1, x_2, \dots]$ over any field $K$ of characteristic~$0$, with monomial basis $\{x^\beta\}$ of $\G$ and univariate monomial basis $\{x_i^d : d \ge 0\}$ of $\G_{(i)}$. By Proposition~4.9 of~\cite{RGG2015} (using the mathematically sound Rules~5 and~8 of Remark~\ref{rem:typos}) together with Theorem~\ref{thm:disproof}(c), the canonical action $\Phi\colon \G[\RBint] \to \End_K(\G)$ is a well-defined $K$-algebra homomorphism that factors through the relation ideal of $\RRGGs$.
+We now specialize to the canonical polynomial separated Rota-Baxter hierarchy $\G = \indhier{K[x]} = K[x_1, x_2, \dots]$ over any field $K$ of characteristic~$0$, with monomial basis $\{x^\beta\}$ of $\G$ and univariate monomial basis $\{x_i^d : d \ge 0\}$ of $\G_{(i)}$. By Section~\ref{ssec:corrected-rules} together with Theorem~\ref{thm:disproof}(c), the canonical action $\Phi\colon \Gcorr \to \End_K(\G)$ is a well-defined $K$-algebra homomorphism invariant under every $\RRGGs$-reduction.
 
 For each $n \ge 1$, let $R_n := K[x_1, \dots, x_n][\![\xi_1, \dots, \xi_n]\!]$ be the integral domain of formal power series in commuting indeterminates $\xi = (\xi_1, \dots, \xi_n)^T$ with coefficients in $K[x_1, \dots, x_n]$, and let $\Frac(R_n)$ be its field of fractions. For any matrix $Q \in \M_n(K)$, define the formal exponential
 \[
   E_Q := \exp(\xi^T Q x) := \sum_{\alpha \in \N_0^n} \frac{\xi^\alpha}{\alpha!} (Q x)^\alpha \in R_n,
 \]
-where $(Q x)^\alpha := \prod_{m=1}^n (Q x)_m^{\alpha_m}$. Note that $\partial_{\xi_m} E_Q = (Q x)_m E_Q$ in $R_n$ for every $1 \le m \le n$. Any $K$-linear operator $T \in \End_K(K[x_1,\dots,x_n])$ extends coefficientwise to $R_n$ by $T\bigl(\sum_\alpha p_\alpha(x) \xi^\alpha\bigr) := \sum_\alpha T(p_\alpha)(x) \xi^\alpha$; in particular, $T = 0$ on $K[x_1,\dots,x_n]$ if and only if $T(E_{I_n}) = 0$ in $R_n$.
+where $(Q x)^\alpha := \prod_{m=1}^n (Q x)_m^{\alpha_m}$. Note that $\partial_{\xi_m} E_Q = (Q x)_m E_Q$ in $R_n$ for every $1 \le m \le n$. Any $K$-linear operator $T \in \End_K(K[x_1,\dots,x_n])$ extends coefficientwise to $R_n$ by $T\bigl(\sum_\alpha p_\alpha(x) \xi^\alpha\bigr) := \sum_\alpha T(p_\alpha)(x) \xi^\alpha$; in particular, $T = 0$ on $K[x_1,\dots,x_n]$ if and only if $T(E_{I_n}) = 0$ in $R_n$. Moreover, for each $i \in \{1,\dots,n\}$, the operator $A_i$ is $K[x_{\neq i}, \xi]$-linear on $R_n$, so it extends uniquely to the localization $S_i^{-1} R_n \subseteq \Frac(R_n)$ at $S_i := K[x_{\neq i}, \xi] \setminus \{0\}$ (and in particular to $S^{-1} R_n$ for $S := K[\xi_1,\dots,\xi_n] \setminus \{0\}$) by $A_i(F/s) := A_i(F)/s$.
 
 \begin{lemma}[Linear Independence of Formal Exponentials]
 \label{lem:exp-indep}
@@ -349,7 +423,7 @@ The coefficient of $E_{Q_2}$ has leading $\xi_i$-term $\bigl((Q_2 x)_i - (Q_1 x)
 
 \begin{lemma}[Exact Formal-Exponential Integration Identity]
 \label{lem:int-exp}
-Let $K$ be a field of characteristic~$0$, let $d \ge 0$, let $i \in \{1,\dots,n\}$, and let $\Lambda(\xi) = (\Lambda_1(\xi), \dots, \Lambda_n(\xi))^T$ be a vector of linear forms in $K[\xi_1,\dots,\xi_n]$ with $\eta(\xi) := \Lambda_i(\xi) \neq 0$. Let $P(x, \xi) \in K(x_1,\dots,x_n, \xi_1,\dots,\xi_n)$ be polynomial in $x_i$ of degree $D$. Then inside $\Frac(R_n)$,
+Let $K$ be a field of characteristic~$0$, let $i \in \{1,\dots,n\}$, and let $\Lambda(\xi) = (\Lambda_1(\xi), \dots, \Lambda_n(\xi))^T$ be a vector of linear forms in $K[\xi_1,\dots,\xi_n]$ with $\eta(\xi) := \Lambda_i(\xi) \neq 0$. Let $P(x, \xi) \in K(x_{\neq i}, \xi)[x_i]$ be polynomial in $x_i$ of degree $D$. Then inside the localization $S_i^{-1} R_n \subseteq \Frac(R_n)$,
 \begin{equation}
 \label{eq:ibp-exact}
 \begin{aligned}
@@ -361,14 +435,14 @@ Let $K$ be a field of characteristic~$0$, let $d \ge 0$, let $i \in \{1,\dots,n\
 \end{lemma}
 
 \begin{proof}
-Multiplying both sides by $\eta(\xi)^{D+1}$ and clearing any denominator of $P$ (which is independent of $x_i$), both sides lie in $R_n$. Evaluating at $x_i = 0$ annihilates both sides, and applying $\partial_{x_i}$ to the right-hand side telescopes to $\eta(\xi)^{D+1} P(x, \xi) \exp(\Lambda(\xi)^T x)$, matching $\partial_{x_i} A_i = \mathrm{id}$. Because $\ker(\partial_{x_i}) \cap \ker(E_i^*) = \{0\}$ in $R_n$, both sides are identical in $R_n$, and dividing by $\eta(\xi)^{D+1} \neq 0$ yields~\eqref{eq:ibp-exact} in $\Frac(R_n)$.
+Multiplying both sides by $\eta(\xi)^{D+1}$ and clearing any denominator $s \in S_i = K[x_{\neq i}, \xi] \setminus \{0\}$ of $P$, both sides lie in $R_n$. Evaluating at $x_i = 0$ annihilates both sides, and applying $\partial_{x_i}$ to the right-hand side telescopes to $s\, \eta(\xi)^{D+1} P(x, \xi) \exp(\Lambda(\xi)^T x)$, matching $\partial_{x_i} A_i = \mathrm{id}$. Because $\ker(\partial_{x_i}) \cap \ker(E_i^*) = \{0\}$ in $R_n$, both sides are identical in $R_n$, and dividing by $s\, \eta(\xi)^{D+1} \neq 0$ yields~\eqref{eq:ibp-exact} in $S_i^{-1} R_n \subseteq \Frac(R_n)$.
 \end{proof}
 
 For any $R_{2^*}$-admissible volume integrator
 \[
   K = b(x)\, M^* \, \bigl(A_{i_1} x_{i_1}^{d_1} L_{i_1}(v^{(1)})^*\bigr) \cdots \bigl(A_{i_r} x_{i_r}^{d_r} L_{i_r}(v^{(r)})^*\bigr) \in \Badm
 \]
-supported in $\{1,\dots,n\}$ (with $1 \le i_1 < \cdots < i_r \le n$, $b(x) = x^\beta$, $d_s \ge 0$, $v^{(s)} \in K^{n - i_s}$ viewed as a vector in $K^n$ supported in $\{i_s + 1, \dots, n\}$), repeated application of Lemma~\ref{lem:int-exp} from $s = r$ down to $s = 1$ expands $K(E_{I_n})$ in $\Frac(R_n)$ as a finite sum over branch indicators $\varepsilon = (\varepsilon_1, \dots, \varepsilon_r) \in \{0, 1\}^r$ (where $\varepsilon_s = 1$ selects the upper-limit term and $\varepsilon_s = 0$ selects the lower-limit $E_{i_s}$ term at $A_{i_s}$):
+supported in $\{1,\dots,n\}$ (with $1 \le i_1 < \cdots < i_r \le n$, $b(x) = x^\beta$, $d_s \ge 0$, $v^{(s)} \in K^{n - i_s}$ viewed as a vector in $K^n$ supported in $\{i_s + 1, \dots, n\}$), repeated application of Lemma~\ref{lem:int-exp} from $s = r$ down to $s = 1$ (staying inside $S^{-1} R_n$ since every denominator lies in $K[\xi_1,\dots,\xi_n] \setminus \{0\}$) expands $K(E_{I_n})$ in $S^{-1} R_n \subseteq \Frac(R_n)$ as a finite sum over branch indicators $\varepsilon = (\varepsilon_1, \dots, \varepsilon_r) \in \{0, 1\}^r$ (where $\varepsilon_s = 1$ selects the upper-limit term and $\varepsilon_s = 0$ selects the lower-limit $E_{i_s}$ term at $A_{i_s}$):
 \begin{equation}
 \label{eq:branch-exp}
   K(E_{I_n}) = \sum_{\varepsilon \in \{0,1\}^r} C_{K,\varepsilon}(x, \xi)\, E_{\mathbf{Q}_{K,\varepsilon}},
@@ -393,13 +467,13 @@ which is monic in $\xi_{i_s}$ (in particular, always nonzero!) and depends only 
 \label{fig:exp-induction}
 \end{figure}
 
-\begin{theorem}[Exact $K$-Basis, Convergence, Gr\"obner-Shirshov Basis, and Faithfulness on $\indhier{K[x]}$]
+\begin{theorem}[Exact $K$-Basis, Convergence, Unique Normal Forms, and Faithfulness on $\indhier{K[x]}$]
 \label{thm:complete-repair}
 Let $K$ be any field of characteristic~$0$, and let $\G = \indhier{K[x]} = K[x_1, x_2, \dots]$ be the canonical polynomial separated Rota-Baxter hierarchy over $K$.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
   \item \textbf{Linear independence of $\Badm$ (all $n \ge 1$, all $r \ge 0$).} The operator images $\{\Phi(K) \mid K \in \Badm\}$ are $K$-linearly independent in $\End_K(\G)$.
-  \item \textbf{Exact $K$-basis, convergence, and Gr\"obner-Shirshov basis.} The set $\Badm$ of $R_{2^*}$-admissible volume integrators is a $K$-basis of $\G[\RBint]$. Every element of $\G[\RBint]$ has a unique normal form under $\RRGGs$, and $\RRGGs$ is convergent (Noetherian and confluent), providing a noncommutative Gr\"obner-Shirshov basis for the relation ideal of $\G[\RBint]$.
-  \item \textbf{Faithfulness of the operator action.} The canonical $K$-algebra homomorphism $\Phi\colon \G[\RBint] \to \End_K(\G)$ is injective.
+  \item \textbf{Exact $K$-basis, convergence, and unique normal forms.} The set $\Badm$ of $R_{2^*}$-admissible volume integrators is a $K$-basis of $\Gcorr$. Every element of $\Gcorr$ has a unique normal form under $\RRGGs$, and the completed maximally matched reduction system $\RRGGs$ is convergent (Noetherian and confluent).
+  \item \textbf{Faithfulness of the operator action.} The canonical $K$-algebra homomorphism $\Phi\colon \Gcorr \to \End_K(\G)$ is injective.
 \end{enumerate}
 \end{theorem}
 
@@ -458,7 +532,7 @@ Now apply~\eqref{eq:lin-rel} to $E_{I_n}$ in $\Frac(R_n)$ and extract the coeffi
   \end{itemize}
 \end{enumerate}
 
-Since a strictly proper rational function of $\xi_{i^*}$ plus a polynomial in $\xi_{i^*}$ vanishes in $K(x, \xi_{> i^*})(\xi_{i^*})$ only if both vanish separately, the sum over $S_0$ vanishes identically for every $Q \in \M_n(K)$ with $Q_{i^*\bullet} \neq 0$. By uniqueness of partial fraction decomposition in the single variable $\xi_{i^*}$ over $K(x, \xi_{> i^*})$, for every matrix $Q \in \M_n(K)$ with $Q_{i^*\bullet} \neq 0$, every vector $\vec{\psi} \in K^n$ supported in $\{i^*+1, \dots, n\}$, and every integer $q \ge 0$, we obtain
+Since a strictly proper rational function of $\xi_{i^*}$ plus a polynomial in $\xi_{i^*}$ vanishes in $K(x, \xi_{> i^*})(\xi_{i^*})$ only if both vanish separately, the sum over $S_0$ vanishes identically for every $Q \in \M_n(K)$ with $Q_{i^*\bullet} \neq 0$. By uniqueness of partial fraction decomposition in the single variable $\xi_{i^*}$ over $K(x, \xi_{> i^*})$ (and dividing by the common nonzero sign $(-1)^q$), for every matrix $Q \in \M_n(K)$ with $Q_{i^*\bullet} \neq 0$, every vector $\vec{\psi} \in K^n$ supported in $\{i^*+1, \dots, n\}$, and every integer $q \ge 0$, we obtain
 \begin{equation}
 \label{eq:pf-coeff}
   \sum_{\alpha \in S_0} c_\alpha \, b^{(\alpha)}(x)
@@ -479,7 +553,7 @@ Introduce a fresh coordinate indeterminate $x_{n+1}$ (representing the Taylor sh
   \sum_{\substack{\tilde{\varepsilon} \\ R_{\alpha,\tilde{\varepsilon}} M^{(\alpha)} = Q_0 \\ R_{\alpha,\tilde{\varepsilon}} v^{(1,\alpha)} = \vec{\psi}}}
   P_{\alpha, \tilde{\varepsilon}}\bigl(M^{(\alpha)} x + t e_{i^*},\; \xi_{> i^*}\bigr) = 0,
 \]
-where $Q_0 := Q - \vec{\psi} u_{i^*}$ ranges over all matrices in $\M_n(K)$ with $(Q_0)_{m\bullet} = u_m$ ($1 \le m \le i^*$). Substituting $t = x_{n+1} - u_{i^*} x$ (which is an invertible affine shift in $K[x_1,\dots,x_n,x_{n+1}]$, independent of $\alpha \in S_0(u)$ because $M^{(\alpha)}_{i^*\bullet} = u_{i^*}$!) gives:
+where $Q_0 := Q - \vec{\psi} u_{i^*}$ ranges over all matrices in $\M_n(K)$ with $(Q_0)_{m\bullet} = u_m$ ($1 \le m \le i^*$). Substituting $t = x_{n+1} - u_{i^*} x$ (which is an invertible affine shift in $K[x_1,\dots,x_n,x_{n+1}]$, independent of $\alpha \in S_0(u)$ because $M^{(\alpha)}_{i^*\bullet} = u_{i^*}$) gives:
 \begin{itemize}[leftmargin=2em]
   \item $\bigl(M^{(\alpha)} x + (x_{n+1} - u_{i^*} x) e_{i^*}\bigr)_{i^*} = x_{n+1}$;
   \item for every $m > i^*$, the $m$-th coordinate of $L_{i^*}(v^{(1,\alpha)}) \bigl(M^{(\alpha)} x + (x_{n+1} - u_{i^*} x) e_{i^*}\bigr)$ equals
@@ -492,11 +566,11 @@ Therefore, since $C_{\alpha, \tilde{\varepsilon}}$ depends only on coordinates $
   P_{\alpha, \tilde{\varepsilon}}\bigl(M^{(\alpha)} x + (x_{n+1} - u_{i^*} x) e_{i^*},\; \xi_{> i^*}\bigr)
   = x_{n+1}^{d_1^{(\alpha)}} \, C_{\alpha, \tilde{\varepsilon}}\bigl(E_{i^*} M^{(\alpha)} x + x_{n+1} v^{(1,\alpha)},\; \xi_{> i^*}\bigr).
 \]
-Multiplying this vanishing identity by $\exp\bigl(\xi_{> i^*}^T (Q_0 x + x_{n+1} \vec{\psi})\bigr)$ and summing over the finite set of pairs $(Q_0, \vec{\psi})$ realized by at least one $(\alpha, \tilde{\varepsilon})$ with $\alpha \in S_0(u)$ and $\tilde{\varepsilon} \in \{0,1\}^{r_\alpha - 1}$ (all of which satisfy $(Q_0)_{m\bullet} = u_m$ for $1 \le m \le i^*$ and $\vec{\psi}_m = 0$ for $1 \le m \le i^*$) captures every $\tilde{\varepsilon} \in \{0,1\}^{r_\alpha - 1}$ for every $\alpha \in S_0(u)$ exactly once. Because $R_{\alpha, \tilde{\varepsilon}}$ fixes rows and columns $1, \dots, i^*$, we have $(R_{\alpha,\tilde{\varepsilon}})_{m, i^*} = 0$ for every $m > i^*$, so row $i^*$ of $M^{(\alpha)}$ does not contribute to rows $> i^*$ of $R_{\alpha,\tilde{\varepsilon}} M^{(\alpha)}$; hence $(R_{\alpha,\tilde{\varepsilon}} E_{i^*} M^{(\alpha)})_{m\bullet} = (R_{\alpha,\tilde{\varepsilon}} M^{(\alpha)})_{m\bullet} = (Q_0)_{m\bullet}$ for all $m > i^*$, and therefore
+Write $\tilde{\xi} := (0, \dots, 0, \xi_{i^*+1}, \dots, \xi_n)^T \in K[\xi]^n$ for the zero-padded vector supported in coordinates $> i^*$. Multiplying the vanishing identity above by $\exp\bigl(\tilde{\xi}^T (Q_0 x + x_{n+1} \vec{\psi})\bigr)$ and summing over the finite set of pairs $(Q_0, \vec{\psi})$ realized by at least one $(\alpha, \tilde{\varepsilon})$ with $\alpha \in S_0(u)$ and $\tilde{\varepsilon} \in \{0,1\}^{r_\alpha - 1}$ (all of which satisfy $(Q_0)_{m\bullet} = u_m$ and $\vec{\psi}_m = 0$ for $1 \le m \le i^*$) captures every $\tilde{\varepsilon} \in \{0,1\}^{r_\alpha - 1}$ for every $\alpha \in S_0(u)$ exactly once. Because $R_{\alpha, \tilde{\varepsilon}}$ fixes rows and columns $1, \dots, i^*$, we have $(R_{\alpha,\tilde{\varepsilon}})_{m, i^*} = 0$ for every $m > i^*$, so row $i^*$ of $M^{(\alpha)}$ does not contribute to rows $> i^*$ of $R_{\alpha,\tilde{\varepsilon}} M^{(\alpha)}$; hence $(R_{\alpha,\tilde{\varepsilon}} E_{i^*} M^{(\alpha)})_{m\bullet} = (R_{\alpha,\tilde{\varepsilon}} M^{(\alpha)})_{m\bullet} = (Q_0)_{m\bullet}$ for all $m > i^*$, and therefore
 \[
-  \xi_{> i^*}^T \bigl(Q_0 x + x_{n+1} \vec{\psi}\bigr)
-  = \xi_{> i^*}^T \bigl(R_{\alpha,\tilde{\varepsilon}} M^{(\alpha)} x + x_{n+1} R_{\alpha,\tilde{\varepsilon}} v^{(1,\alpha)}\bigr)
-  = \xi_{> i^*}^T R_{\alpha,\tilde{\varepsilon}} \bigl(E_{i^*} M^{(\alpha)} x + x_{n+1} v^{(1,\alpha)}\bigr).
+  \tilde{\xi}^T \bigl(Q_0 x + x_{n+1} \vec{\psi}\bigr)
+  = \tilde{\xi}^T \bigl(R_{\alpha,\tilde{\varepsilon}} M^{(\alpha)} x + x_{n+1} R_{\alpha,\tilde{\varepsilon}} v^{(1,\alpha)}\bigr)
+  = \tilde{\xi}^T R_{\alpha,\tilde{\varepsilon}} \bigl(E_{i^*} M^{(\alpha)} x + x_{n+1} v^{(1,\alpha)}\bigr).
 \]
 
 For each $\alpha \in S_0(u)$, define the extended $(n+1) \times (n+1)$ matrix $\widehat{M}^{(\alpha)} \in \M_{n+1}(K)$ by setting row $m$ of $\widehat{M}^{(\alpha)}$ to $0$ for $m \in \{1, \dots, i^*, n+1\}$ and to $\bigl(M^{(\alpha)}_{m,1}, \dots, M^{(\alpha)}_{m,n},\; v^{(1,\alpha)}_m\bigr) \in K^{n+1}$ for $i^* < m \le n$, and define the volume integrator in $n + 1$ variables
@@ -507,19 +581,19 @@ Because the first $i^*$ rows and row $n+1$ of $\widehat{M}^{(\alpha)}$ are zero 
 \[
   \sum_{\alpha \in S_0(u)} c_\alpha \, \widehat{K}_\alpha(E_{I_{n+1}}) = 0 \qquad \text{in } \Frac(R_{n+1}).
 \]
-We verify the three inductive invariants for $\{\widehat{K}_\alpha : \alpha \in S_0(u)\}$:
+Hence $\sum_{\alpha \in S_0(u)} c_\alpha \Phi(\widehat{K}_\alpha) = 0$ on $K[x_1,\dots,x_{n+1}]$, and since every $\widehat{K}_\alpha$ acts trivially on all further variables $x_m$ ($m > n + 1$), the same linear relation holds in $\End_K(\G)$. We verify the three inductive invariants for $\{\widehat{K}_\alpha : \alpha \in S_0(u)\}$:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
   \item \emph{Depth drop:} Each $\widehat{K}_\alpha$ has integration depth $r_\alpha - 1 \le r_{\max} - 1$.
-  \item \emph{Preservation of $R_{2^*}$-admissibility:} Fix $\alpha \in S_0(u)$ and any $k \in \{2, \dots, r_\alpha\}$. Since $K_\alpha \in \Badm$, by~\eqref{eq:admissible} either $M^{(\alpha)}_{i_k\bullet} \neq 0$ (so columns $1, \dots, n$ of $\widehat{M}^{(\alpha)}_{i_k\bullet}$ are nonzero), or $v^{(1,\alpha)}_{i_k} \neq 0$ (so column $n+1$ of $\widehat{M}^{(\alpha)}_{i_k\bullet}$ is nonzero), or $v^{(s,\alpha)}_{i_k} \neq 0$ for some $2 \le s < k$ (which remains valid in $K_\alpha^{\mathrm{suf}}$). Thus $\widehat{K}_\alpha \in \Badm$ for every $\alpha \in S_0(u)$.
+  \item \emph{Preservation of $R_{2^*}$-admissibility:} Fix $\alpha \in S_0(u)$ and any $k \in \{2, \dots, r_\alpha\}$. Since $K_\alpha \in \Badm$, by~\eqref{eq:admissible} either $M^{(\alpha)}_{i_k\bullet} \neq 0$ (so the restriction of row $i_k$ of $\widehat{M}^{(\alpha)}$ to columns $1, \dots, n$ is nonzero), or $v^{(1,\alpha)}_{i_k} \neq 0$ (so column $n+1$ of $\widehat{M}^{(\alpha)}_{i_k\bullet}$ is nonzero), or $v^{(s,\alpha)}_{i_k} \neq 0$ for some $2 \le s < k$ (which remains valid in $K_\alpha^{\mathrm{suf}}$). Thus $\widehat{K}_\alpha \in \Badm$ for every $\alpha \in S_0(u)$.
   \item \emph{Injectivity of $\alpha \mapsto \widehat{K}_\alpha$:} From $\widehat{K}_\alpha$ we uniquely recover $b^{(\alpha)}(x)$ and $d_1^{(\alpha)}$ (from the outer monomial $b^{(\alpha)}(x) x_{n+1}^{d_1^{(\alpha)}}$), all rows $m > i^*$ of $M^{(\alpha)}$ and the entire vector $v^{(1,\alpha)}$ (from rows $i^*+1, \dots, n$ of $\widehat{M}^{(\alpha)}$), and $K_\alpha^{\mathrm{suf}}$. Since rows $1, \dots, i^*$ of $M^{(\alpha)}$ are fixed equal to $(u_1, \dots, u_{i^*})$ on $S_0(u)$, distinct $\alpha \in S_0(u)$ yield pairwise distinct $\widehat{K}_\alpha \in \Badm$.
 \end{enumerate}
-By the induction hypothesis at depth $\le r_{\max} - 1$ (in $n + 1$ variables), $c_\alpha = 0$ for every $\alpha \in S_0(u)$, contradicting $S_0(u) \neq \emptyset$ and $c_\alpha \in K^\times$. This completes the proof of~(a).
+By the induction hypothesis at depth $\le r_{\max} - 1$ (uniformly over all dimensions, applied at $n + 1$), $c_\alpha = 0$ for every $\alpha \in S_0(u)$, contradicting $S_0(u) \neq \emptyset$ and $c_\alpha \in K^\times$. This completes the proof of~(a).
 
-\emph{Parts~(b) and~(c).} By Theorem~\ref{thm:termination}(b), $\RRGGs$ is Noetherian and $\Badm$ spans $\G[\RBint]$ over $K$. By Theorem~\ref{thm:disproof}(c), every $R_{2^*}$-reduction is a consequence of Rules~R1, R2, and~R5, so $\RRGGs$ generates the exact same two-sided ideal as the corrected Table~1; hence the canonical action $\Phi\colon \G[\RBint] \to \End_K(\G)$ is well-defined on $\G[\RBint]$ and invariant under $\RRGGs$-reductions. By part~(a), $\{\Phi(K) \mid K \in \Badm\}$ is $K$-linearly independent in $\End_K(\G)$. Therefore:
+\emph{Parts~(b) and~(c).} By Theorem~\ref{thm:termination}(b), $\RRGGs$ is Noetherian and $\Badm$ spans $\Gcorr$ over $K$. By Theorem~\ref{thm:disproof}(c), every $R_{2^*}$-reduction is a consequence of Rules~R1, R2, and equal-pivot Rule~R5, so $\RRGGs$ generates the exact same two-sided ideal $I_{\mathrm{corr}}$ as Definition~\ref{def:corrected-ring}; hence the canonical action $\Phi\colon \Gcorr \to \End_K(\G)$ is well-defined on $\Gcorr$ and invariant under $\RRGGs$-reductions. By part~(a), $\{\Phi(K) \mid K \in \Badm\}$ is $K$-linearly independent in $\End_K(\G)$. Therefore:
 \begin{itemize}[leftmargin=2em]
-  \item $\Badm$ is $K$-linearly independent in $\G[\RBint]$, hence a $K$-basis of $\G[\RBint]$;
-  \item $\Phi$ maps a $K$-basis of $\G[\RBint]$ to a $K$-linearly independent subset of $\End_K(\G)$, so $\Phi$ is injective (part~(c));
-  \item if an element $x \in \G[\RBint]$ reduces under $\RRGGs$ to two normal forms $y_1, y_2 \in \operatorname{span}_K(\Badm)$, then $y_1 - y_2 = 0$ in $\G[\RBint]$, forcing $y_1 = y_2$ by linear independence of $\Badm$. Since $\RRGGs$ is both Noetherian and has unique normal forms, $\RRGGs$ is confluent (convergent) and is a noncommutative Gr\"obner-Shirshov basis for the relation ideal of $\G[\RBint]$ (part~(b)). \qedhere
+  \item $\Badm$ is $K$-linearly independent in $\Gcorr$, hence a $K$-basis of $\Gcorr$;
+  \item $\Phi$ maps a $K$-basis of $\Gcorr$ to a $K$-linearly independent subset of $\End_K(\G)$, so $\Phi$ is injective (part~(c));
+  \item if an element $x \in \Gcorr$ reduces under $\RRGGs$ to two normal forms $y_1, y_2 \in \operatorname{span}_K(\Badm)$, then $y_1 - y_2 = 0$ in $\Gcorr$, forcing $y_1 = y_2$ by linear independence of $\Badm$. Since $\RRGGs$ is both Noetherian and has unique normal forms, $\RRGGs$ is confluent (convergent) on $\Gcorr$ (part~(b)). \qedhere
 \end{itemize}
 \end{proof}
 
@@ -529,20 +603,22 @@ The algebraic core of $R_{2^*}$-admissibility~\eqref{eq:admissible} admits an in
 \[
   M^{(k-1)}(\varepsilon) := L_{i_{k-1}}(v^{(k-1)}) E_{i_{k-1}}^{1-\varepsilon_{k-1}} \cdots L_{i_1}(v^{(1)}) E_{i_1}^{1-\varepsilon_1} M
 \]
-is nonzero. Conversely, if~\eqref{eq:admissible} fails at index $k$, then row $i_k$ of $M^{(k-1)}(\varepsilon)$ vanishes for all $2^{k-1}$ branches and $M^* J_1 \cdots J_r = 0$ in $\G[\RBint]$ by Theorem~\ref{thm:disproof}(c).
+is nonzero. Conversely, if~\eqref{eq:admissible} fails at index $k$, then row $i_k$ of $M^{(k-1)}(\varepsilon)$ vanishes for all $2^{k-1}$ branches; in particular, over any field $K$ of characteristic~$0$ and any separated Rota-Baxter hierarchy $(\G,\RBint)$, the corresponding operator word satisfies $M^* J_1 \cdots J_r = 0$ in $\Gcorr$ by Theorem~\ref{thm:disproof}(c).
 \end{remark}
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have completely resolved Conjecture~4.12 of Rosenkranz, Gao, and Guo~\cite{RGG2015,RGG2019}. For every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, Table~1 fails local confluence and confluence via the minimal three-letter critical pair $A_i E_j^* A_j$ ($i < j$, independent of $K[A]$-commutativity) and the two-letter commutativity overlap $A_j A_i$, exposing an infinite family of irreducible yet vanishing deep zero-row volume integrators (Theorem~\ref{thm:disproof}). For every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, we also identified two gaps in the stated term order of Theorem~4.10 and proved genuine termination of the completed system $\RRGGs$ via the well-founded lexicographic measure $\Psi_n$ (Theorem~\ref{thm:termination}). Finally, for the canonical polynomial separated Rota-Baxter hierarchy $\G = \indhier{K[x]} = K[x_1, x_2, \dots]$ over any field $K$ of characteristic~$0$ and in all dimensions $n \ge 1$ and depths $r \ge 0$, we proved that the $R_{2^*}$-admissible volume integrators $\Badm$ form an exact $K$-basis of $\G[\RBint]$, that $\RRGGs$ is convergent and yields a noncommutative Gr\"obner-Shirshov basis for the relation ideal of $\G[\RBint]$, and that the canonical operator representation $\Phi\colon \G[\RBint] \to \End_K(\G)$ is faithful (Theorem~\ref{thm:complete-repair}).
+We have completely resolved Conjecture~4.12 of Rosenkranz, Gao, and Guo~\cite{RGG2015,RGG2019}. After providing a self-contained corrected presentation $\Gcorr$ with explicit tensor scalar weights and verifying soundness of the corrected Rules~5 and~8 (Section~\ref{sec:prelim}), we proved that for every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, Table~1 (both literal and corrected) fails local confluence and confluence via the minimal three-letter critical pair $A_i E_j^* A_j$ ($i < j$, independent of $K[A]$-commutativity) and the two-letter commutativity overlap $A_j A_i$, exposing an infinite family of irreducible yet vanishing deep zero-row volume integrators (Theorem~\ref{thm:disproof}). For every separated Rota-Baxter hierarchy $(\G,\RBint)$ over any field $K$ of characteristic~$0$, we also identified three gaps in the stated term order of Theorem~4.10, proved genuine contextual termination of the completed maximally matched system $\RRGGs$ via the well-founded lexicographic measure $\Psi_n$ and its multiset extension $\Psi_n^{\mathrm{mul}}$, and noted why Rule~8 precludes any global multiplicatively compatible total monomial well-order on the free monoid (Theorem~\ref{thm:termination}). Finally, for the canonical polynomial separated Rota-Baxter hierarchy $\G = \indhier{K[x]} = K[x_1, x_2, \dots]$ over any field $K$ of characteristic~$0$ and in all dimensions $n \ge 1$ and depths $r \ge 0$, we proved that the $R_{2^*}$-admissible volume integrators $\Badm$ form an exact $K$-basis of $\Gcorr$, that $\RRGGs$ is convergent with unique normal forms, and that the canonical operator representation $\Phi\colon \Gcorr \to \End_K(\G)$ is faithful (Theorem~\ref{thm:complete-repair}), settling the polynomial specialization of the Section~1.1 faithfulness question of~\cite{RGG2015}.
 
 \appendix
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{table}{0}
 
 \section{Reproducibility, Independent Computational Verification, and Lean~4 Formalization}
 \label{app:repro}
 
-All mathematical proofs of Theorems~\ref{thm:disproof}, \ref{thm:termination}, and~\ref{thm:complete-repair} in Sections~\ref{sec:disproof} through~\ref{sec:main-proof} are completely self-contained and require no external files or computer assistance. As independent reproducibility layers, the public MIT-licensed companion repository (\url{https://github.com/lluiseriksson/rosenkranz-gao-guo-confluence-resolution}) provides exact zero-float symbolic checks, 50-digit quadrature cross-checks, an adversarial \texttt{pytest} suite, and a Pure-\texttt{Init} Lean~4.36.0 formalization. Line endings are enforced as Linux LF via \texttt{.gitattributes} (\texttt{* text=auto eol=lf}), and all file digests are verified by \texttt{sha256sum --check SHA256SUMS} in continuous integration.
+All mathematical proofs of Theorems~\ref{thm:disproof}, \ref{thm:termination}, and~\ref{thm:complete-repair} in Sections~\ref{sec:prelim} through~\ref{sec:main-proof} are completely self-contained and require no external files or computer assistance. As independent reproducibility layers, the public MIT-licensed companion repository (\url{https://github.com/lluiseriksson/rosenkranz-gao-guo-confluence-resolution}) provides exact zero-float symbolic checks, 55-digit quadrature cross-checks, an adversarial \texttt{pytest} suite, and a Pure-\texttt{Init} Lean~4.36.0 formalization of 11 selected principal algebraic theorems. Line endings are enforced as Linux LF via \texttt{.gitattributes} (\texttt{* text=auto eol=lf}), and all file digests are verified by \texttt{sha256sum --check SHA256SUMS} in continuous integration.
 
 \subsection{Exact Scope of Verification Scripts}
 \label{app:scripts}
@@ -559,50 +635,50 @@ Table~\ref{tab:scripts} lists every verification artifact, its exact command, an
 \toprule
 Artifact & Exact Command & Exact Finite Scope Verified \\
 \midrule
-\texttt{verify/verify\_zero\_float.py} & \texttt{python verify/verify\_zero\_float.py} & AST $(0,0,0)$ zero-float exact-$\Q$ audit: all $10$ three-letter pairs $A_i E_j^* A_j$ and $10$ two-letter pairs $A_j A_i$ for $1 \le i < j \le n$ ($n \in \{2,3,4\}$); $3$ deep zero-row witnesses ($r \in \{2,3,4\}$); Prop.~4.2 and Prop.~4.7 typo checks; both Theorem~4.10 order counterexamples; $721$ overlap words ($205$ nontrivial overlaps, $0$ failures under $\RRGGs$); $2621$ strict $\Psi_n$-descent steps ($0$ violations); exact $\Q$-rank $65/65$ (2D) and $37/37$ (3D) for adversarial $\Badm$ suites; cancellation formal-exponential expansion to total degree $5$; sharpness check $(E_2^* A_1 L_1(1)^* A_2)(x_1 x_2) = x_1^4/8$. \\
+\texttt{verify/verify\_zero\_float.py} & \texttt{python verify/verify\_zero\_float.py} & AST $(0,0,0)$ zero-float exact-$\Q$ audit: all $10$ three-letter pairs $A_i E_j^* A_j$ and $10$ two-letter pairs $A_j A_i$ for $1 \le i < j \le n$ ($n \in \{2,3,4\}$); $3$ deep zero-row witnesses ($r \in \{2,3,4\}$); Prop.~4.2 and Prop.~4.7 typo checks; both Theorem~4.10 order counterexamples; $721$ generated overlap words yielding $182$ multi-match words and $116$ words with distinct immediate branches ($0$ confluence failures under $\RRGGs$); $2628$ rule applications, $3618$ strict monomial $\Psi_n$-comparisons ($0$ violations), and $876$ annihilation steps; exact $\Q$-rank $65/65$ (2D) and $37/37$ (3D) for adversarial $\Badm$ suites; cancellation formal-exponential expansion to total degree $5$; sharpness check $(E_2^* A_1 L_1(1)^* A_2)(x_1 x_2) = x_1^4/8$. \\
 \addlinespace[3pt]
-\texttt{verify/hp\_check.py} & \texttt{python verify/hp\_check.py} & $55$-digit \texttt{mpmath} ($32$-node Gauss-Legendre, tolerance $10^{-48}$) verification of $7$ multivariable integral identities at $(x_1,x_2,x_3)=(\sqrt{2},\pi/3,e/2)$ and $(\xi_1,\xi_2,\xi_3)=(\ln 3,\sqrt{5}/2,\pi/4)$: $E_2^* A_1 A_2 = 0$, sharpness witnesses, cancellation matrix $M=\bigl(\begin{smallmatrix}1&0\\-7/3&0\end{smallmatrix}\bigr)$, corrected Rules~5 and~8, and $r=3$ exponential closed form (max error $< 10^{-50}$). \\
+\texttt{verify/hp\_check.py} & \texttt{python verify/hp\_check.py} & $55$-digit \texttt{mpmath} ($32$-node Gauss-Legendre, enforced tolerance $10^{-48}$) verification of $7$ multivariable integral identities at $(x_1,x_2,x_3)=(\sqrt{2},\pi/3,e/2)$ and $(\xi_1,\xi_2,\xi_3)=(\ln 3,\sqrt{5}/2,\pi/4)$: $E_2^* A_1 A_2 = 0$, sharpness witnesses, cancellation matrix $M=\bigl(\begin{smallmatrix}1&0\\-7/3&0\end{smallmatrix}\bigr)$, corrected Rules~5 and~8, and $r=3$ exponential closed form (observed max residual $< 10^{-50}$ across all $7$ tested identities). \\
 \addlinespace[3pt]
-\texttt{tests/test\_rgg\_resolution.py} & \texttt{pytest -W error} & Adversarial positive and negative controls: AST $(0,0,0)$ enforcement on \texttt{verify\_zero\_float.py}; removing $R_{2^*}$ breaks confluence on $A_1 E_2^* A_2$; restoring $R_{2^*}$ restores confluence; sharpness control ($c \neq 0$ yields nonzero operator); three-term pole-cancellation control; \texttt{check\_tex\_parity.py} check. \\
+\texttt{tests/test\_rgg\_resolution.py} & \texttt{pytest -W error} & Six adversarial positive and negative tests: AST $(0,0,0)$ enforcement on \texttt{verify\_zero\_float.py}; removing $R_{2^*}$ breaks confluence on $A_1 E_2^* A_2$; restoring $R_{2^*}$ restores confluence; sharpness control ($c \neq 0$ yields nonzero operator); three-term pole-cancellation control; full zero-float suite and \texttt{check\_tex\_parity.py} consistency check. \\
 \addlinespace[3pt]
-\texttt{verify/check\_tex\_parity.py} & \texttt{python verify/check\_tex\_parity.py} & Parses real table cells and inline counts in \texttt{paper/main.tex}, verifying exact match with \texttt{verify\_zero\_float.py}, all $11$ Lean theorem names, canonical author spelling, zero prose dashes, and zero hardcoded commit hashes. \\
+\texttt{verify/check\_tex\_parity.py} & \texttt{python verify/check\_tex\_parity.py} & Automated consistency check confirming exact string match of the $11$ audited Lean theorem names against \texttt{AuditAxioms.lean} and \texttt{RGGConfluence.lean}, exact numerical count tokens in Table~\ref{tab:scripts} against \texttt{verify\_zero\_float.py}, canonical author spelling, zero prose dashes, and zero hardcoded commit hashes. \\
 \addlinespace[3pt]
-\texttt{lean/RGGConfluence.lean} & \texttt{cd lean \&\& lake build \&\& lake env lean AuditAxioms.lean} & Pure-\texttt{Init} Lean~4.36.0 (\texttt{-DwarningAsError=true}, $0$ \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}) formalization of $11$ theorems listed verbatim in Table~\ref{tab:lean}. \\
+\texttt{lean/RGGConfluence.lean} & \texttt{cd lean \&\& lake build \&\& lake env lean AuditAxioms.lean} & Pure-\texttt{Init} Lean~4.36.0 (\texttt{-DwarningAsError=true}, $0$ \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}) formalization containing $29$ textual theorem declarations (including private/auxiliary lemmas), with $11$ selected principal theorems audited in Table~\ref{tab:lean}. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Verbatim Inventory of Lean~4.36.0 Theorems and Axiom Audit}
+\subsection{Verbatim Inventory of Audited Lean~4.36.0 Theorems and Axiom Audit}
 \label{app:lean}
 
-Table~\ref{tab:lean} records every theorem verified in \texttt{lean/RGGConfluence.lean} and audited by \texttt{lean/AuditAxioms.lean} under Lean~4.36.0 with Pure-\texttt{Init} imports only. Every theorem depends on a subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}, zero \texttt{sorryAx}). The Lean development formalizes the matrix-monoid identities (all dimensions $n$), the minimal disproof of local confluence and confluence on $A_i E_j^* A_j$ (all $i < j$), the inductive commutation underlying deep zero-row annihilation (all depths), the Row Non-Vanishing Lemma of Remark~\ref{rem:row-nonvanishing} (all depths $r$), the refutation of the stated term order of Theorem~4.10, and the well-foundedness of the repaired measure $\Psi_n$; the formal-exponential linear independence proof of Theorem~\ref{thm:complete-repair}(a) is proved analytically in Section~\ref{sec:main-proof} and independently cross-checked in \texttt{verify\_zero\_float.py} and \texttt{hp\_check.py}.
+Table~\ref{tab:lean} records the 11 selected principal theorems audited by \texttt{lean/AuditAxioms.lean} from \texttt{lean/RGGConfluence.lean} (which contains 29 textual theorem declarations in total, including auxiliary and private lemmas) under Lean~4.36.0 with Pure-\texttt{Init} imports only. Every audited theorem depends on a subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}, zero \texttt{sorryAx}). We distinguish the exact formalized scopes carefully: (i) the three matrix-monoid identities hold in all dimensions $n$ over any commutative ring; (ii) the nonconfluence theorems (\texttt{volume\_integrator\_EjAiAj\_irreducible}, \texttt{rgg\_not\_locally\_confluent}, \texttt{rgg\_not\_confluent}) formalize the restricted symbolic calculus \texttt{StepRGG}/\texttt{StepsRGG} on integration and evaluation symbols with Rule~R2 and equal-pivot Rule~R5 (the full-system irreducibility check for Rules~R1 through~R9 is proved analytically in Theorem~\ref{thm:disproof}(a)); (iii) \texttt{deep\_zero\_row\_commutation} formalizes the matrix-level identity $E_{i_k} M = M$ and pointwise commutation with earlier eliminants (the operator-quotient derivation is proved analytically in Theorem~\ref{thm:disproof}(c)); (iv) \texttt{admissible\_row\_nonvanishing} formalizes the arbitrary-depth row-recurrence lemma over any integral domain with \texttt{DecidableEq}; (v) the two term-order theorems certify the concrete counterexamples of Theorem~\ref{thm:termination}(a)(i) and~(ii); and (vi) \texttt{psi\_measure\_well\_founded} formalizes well-foundedness of the abstract natural-number tuple ordering \texttt{PsiLt} (while rule-by-rule descent and the formal-exponential linear independence proof of Theorem~\ref{thm:complete-repair}(a) are proved analytically in Sections~\ref{sec:termination} and~\ref{sec:main-proof} and independently cross-checked in \texttt{verify\_zero\_float.py} and \texttt{hp\_check.py}).
 
 \begin{table}[htbp]
 \centering
-\caption{Verbatim inventory of all $11$ theorems in \texttt{lean/RGGConfluence.lean} and their exact \texttt{\#print axioms} output under Lean~4.36.0.}
+\caption{Verbatim inventory of the $11$ selected principal theorems audited by \texttt{lean/AuditAxioms.lean} from \texttt{lean/RGGConfluence.lean} and their exact \texttt{\#print axioms} output under Lean~4.36.0.}
 \label{tab:lean}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}p{3.4cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{6.7cm} >{\raggedright\arraybackslash}p{3.4cm} @{}}
 \toprule
 Lean Theorem Name (\texttt{RGGConfluence.*}) & Exact Formalized Scope & Axioms Reported \\
 \midrule
 \texttt{evalMat\_mul\_eq\_self\_iff\_row\_zero} & All $n$, all rings $R$, all $j < n$: $E_j M = M \iff M_{j\bullet} = 0$ & \texttt{[propext, Quot.sound]} \\
 \texttt{evalMat\_idempotent} & All $n$, all rings $R$, all $j < n$: $E_j^2 = E_j$ & \texttt{[propext, Quot.sound]} \\
 \texttt{evalMat\_comm\_elimMat\_iff} & All $n$, all rings $R$, all $i < j$: $E_j L_i(v) = L_i(v) E_j \iff v_j = 0$ & \texttt{[propext, Quot.sound]} \\
-\texttt{volume\_integrator\_EjAiAj\_irreducible} & All $i < j$: $E_j^* A_i A_j$ is irreducible under \texttt{StepRGG} & \texttt{[propext]} \\
-\texttt{rgg\_not\_locally\_confluent} & All $i < j$: $\neg\mathrm{LocallyConfluent}(\texttt{StepRGG}, \texttt{StepsRGG})$ & \texttt{[propext]} \\
-\texttt{rgg\_not\_confluent} & All $i < j$: $\neg\mathrm{Confluent}(\texttt{StepsRGG})$ via $A_i E_j^* A_j$ & \texttt{[propext]} \\
-\texttt{deep\_zero\_row\_commutation} & All $n$, all rings $R$, all prefix lists: $E_{i_k} M = M$ and $E_{i_k}$ commutes with all $L_{i_s}(v^{(s)})$ ($s < k$) & \texttt{[propext, Quot.sound]} \\
-\texttt{admissible\_row\_nonvanishing} & All $n, r \ge 1$, all integral domains $R$: $R_{2^*}$-admissibility implies $\exists\,\varepsilon$ with nonzero row $i_k$ & \texttt{[propext, Quot.sound]} \\
-\texttt{rgg\_term\_order\_rule5\_counterexample} & $M = \bigl(\begin{smallmatrix}1&0\\1&2\end{smallmatrix}\bigr)$ is not $L_1(v)$ yet $N(M,1) = 0$ & \texttt{[propext, Quot.sound]} \\
-\texttt{rgg\_term\_order\_not\_monoid\_compatible} & $T_1(1) = \bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ has $N(T_1(1),1)=0$ and $N(T_1(1),2)=1$ & \texttt{[propext]} \\
-\texttt{psi\_measure\_well\_founded} & $\mathrm{WellFounded}(\texttt{PsiLt})$ on $\N \times \mathrm{List}(\N^5) \times \N^2$ & \emph{none} \\
+\texttt{volume\_integrator\_EjAiAj\_irreducible} & All $i < j$: $E_j^* A_i A_j$ is irreducible in restricted calculus \texttt{StepRGG} & \texttt{[propext]} \\
+\texttt{rgg\_not\_locally\_confluent} & All $i < j$: $\neg\mathrm{LocallyConfluent}(\texttt{StepRGG}, \texttt{StepsRGG})$ (restricted calculus) & \texttt{[propext]} \\
+\texttt{rgg\_not\_confluent} & All $i < j$: $\neg\mathrm{Confluent}(\texttt{StepsRGG})$ via $A_i E_j^* A_j$ (restricted calculus) & \texttt{[propext]} \\
+\texttt{deep\_zero\_row\_commutation} & All $n$, all rings $R$, all prefix lists: matrix-level $E_{i_k} M = M$ and commutation with $L_{i_s}(v^{(s)})$ ($s < k$) & \texttt{[propext, Quot.sound]} \\
+\texttt{admissible\_row\_nonvanishing} & All $n, r \ge 1$, all integral domains $R$ with \texttt{DecidableEq}: $R_{2^*}$-admissibility implies $\exists\,\varepsilon$ with nonzero row $i_k$ & \texttt{[propext, Quot.sound]} \\
+\texttt{rgg\_term\_order\_rule5\_counterexample} & Concrete $2 \times 2$ integer witness $M = \bigl(\begin{smallmatrix}1&0\\1&2\end{smallmatrix}\bigr)$: not $L_1(v)$ yet $N(M,1) = 0$ & \texttt{[propext, Quot.sound]} \\
+\texttt{rgg\_term\_order\_not\_monoid\_compatible} & Concrete witness $T_1(1) = \bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$: $N(T_1(1),1)=0$ and $N(T_1(1),2)=1$ & \texttt{[propext]} \\
+\texttt{psi\_measure\_well\_founded} & Abstract tuple well-foundedness $\mathrm{WellFounded}(\texttt{PsiLt})$ on $\N \times \mathrm{List}(\N^5) \times \N^2$ & \emph{none} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 
 \bibitem{Bergman1978}
 G.~M. Bergman,
@@ -614,15 +690,30 @@ L.~A. Bokut and Y.~Chen,
 \emph{Gr\"obner-Shirshov bases and their calculation},
 Bull. Math. Sci. \textbf{4} (2014), 325-395.
 
+\bibitem{DershowitzManna1979}
+N.~Dershowitz and Z.~Manna,
+\emph{Proving termination with multiset orderings},
+Comm. ACM \textbf{22} (1979), no. 8, 465-476.
+
 \bibitem{GaoGuoRosenkranz2015}
 X.~Gao, L.~Guo, and M.~Rosenkranz,
 \emph{Free integro-differential algebras and Gr\"obner-Shirshov bases},
 J. Algebra \textbf{442} (2015), 354-396.
 
+\bibitem{GaoGuoRosenkranz2018}
+X.~Gao, L.~Guo, and M.~Rosenkranz,
+\emph{On rings of differential Rota-Baxter operators},
+Int. J. Algebra Comput. \textbf{28} (2018), no. 1, 1-36 (preprint \texttt{arXiv:1512.01247}).
+
 \bibitem{Guo2012}
 L.~Guo,
 \emph{An Introduction to Rota-Baxter Algebra},
 Surveys of Modern Mathematics \textbf{4}, International Press, Somerville, MA, 2012.
+
+\bibitem{HosseinPoor2018}
+J.~Hossein Poor, C.~G. Raab, and G.~Regensburger,
+\emph{Algorithmic operator algebras via normal forms in tensor rings},
+J. Symbolic Comput. \textbf{85} (2018), 247-274.
 
 \bibitem{RGG2015}
 M.~Rosenkranz, X.~Gao, and L.~Guo,

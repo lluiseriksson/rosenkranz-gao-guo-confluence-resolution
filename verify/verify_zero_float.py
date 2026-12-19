@@ -186,10 +186,10 @@ class Rewriter:
             prev_i = 0
             while pos < n_tok and w[pos][0] == "A":
                 i_s = w[pos][1]
-                if i_s in active_zero:
-                    return True
                 if i_s <= prev_i:
                     break
+                if i_s in active_zero:
+                    return True
                 prev_i = i_s
                 pos += 1
                 if (
@@ -286,8 +286,8 @@ class Rewriter:
                     (f"R1@{idx}", wrap(idx, idx + 2, [(Rational(1), [("B", gM), ("M", T)])]))
                 )
 
-            # Rule 2
-            if idx + 1 < n_tok and w[idx][0] == "M" and w[idx + 1][0] == "A":
+            # Rule 2 (when include_R2star=True, R2* replaces R2 and subsumes k = 1)
+            if (not include_R2star) and idx + 1 < n_tok and w[idx][0] == "M" and w[idx + 1][0] == "A":
                 T = w[idx][1]
                 i = w[idx + 1][1]
                 if all(T[i - 1][c] == 0 for c in range(self.n)):
@@ -536,34 +536,48 @@ class Rewriter:
 
     def reduce(self, expr, include_KA=False, include_R2star=False, max_steps=4000, check_psi=False):
         cur = dict(expr)
-        steps = 0
-        while steps < max_steps:
+        rule_apps = 0
+        psi_comparisons = 0
+        annihilations = 0
+        while rule_apps < max_steps:
             changed = False
             for w in sorted(list(cur.keys()), key=str):
                 if include_R2star and self.is_deep_zero_row(w):
                     cur.pop(w)
                     changed = True
-                    steps += 1
+                    rule_apps += 1
+                    annihilations += 1
                     break
-                reds = self.one_step(w, include_KA=include_KA, include_R2star=False)
+                reds = self.one_step(w, include_KA=include_KA, include_R2star=include_R2star)
                 if reds:
                     c = cur.pop(w)
                     p0 = self.psi_n(w) if check_psi else None
                     _, rep = reds[0]
+                    rule_apps += 1
+                    if not rep:
+                        annihilations += 1
                     for rw, rc in rep.items():
                         if check_psi:
                             assert self.psi_n(rw) < p0, f"psi_n failed: {w} -> {rw}"
+                            psi_comparisons += 1
                         nc = cur.get(rw, Rational(0)) + c * rc
                         if nc == 0:
                             cur.pop(rw, None)
                         else:
                             cur[rw] = nc
                     changed = True
-                    steps += 1
                     break
             if not changed:
-                return cur, True, steps
-        return cur, False, steps
+                return cur, True, {
+                    "rule_apps": rule_apps,
+                    "psi_comparisons": psi_comparisons,
+                    "annihilations": annihilations,
+                }
+        return cur, False, {
+            "rule_apps": rule_apps,
+            "psi_comparisons": psi_comparisons,
+            "annihilations": annihilations,
+        }
 
 
 def verify_exact_rational_rank(rw, vol_ints, test_monoms):
@@ -795,8 +809,11 @@ def run_all_checks():
         toks += [("A", i), ("B", rw3.xs[i])]
         overlap_words.append(toks)
 
-    total_psi_steps = 0
-    nontrivial_overlaps = 0
+    words_with_multiple_matches = 0
+    words_with_distinct_branches = 0
+    total_rule_applications = 0
+    total_monomial_psi_comparisons = 0
+    total_annihilations = 0
     for toks in overlap_words:
         init = {w: c for c, w in rw3.norm_word(toks)}
         if not init:
@@ -805,24 +822,35 @@ def run_all_checks():
         reds = rw3.one_step(w0, include_KA=False, include_R2star=True)
         if len(reds) <= 1:
             continue
-        nontrivial_overlaps += 1
+        words_with_multiple_matches += 1
+        distinct_immediate = {frozenset((mw, mc) for mw, mc in ex1.items()) for _, ex1 in reds}
+        if len(distinct_immediate) >= 2:
+            words_with_distinct_branches += 1
         nfs = []
+        p_init = rw3.psi_n(w0)
         for rname, ex1 in reds:
-            if rname != "R2*":
-                p_init = rw3.psi_n(w0)
+            total_rule_applications += 1
+            if not ex1:
+                total_annihilations += 1
+            else:
                 for rw_w in ex1.keys():
                     assert rw3.psi_n(rw_w) < p_init
-                    total_psi_steps += 1
+                    total_monomial_psi_comparisons += 1
             nf, ok, st = rw3.reduce(ex1, include_KA=False, include_R2star=True, check_psi=True)
             assert ok, f"Non-termination on {w0} via {rname}"
-            total_psi_steps += st
+            total_rule_applications += st["rule_apps"]
+            total_monomial_psi_comparisons += st["psi_comparisons"]
+            total_annihilations += st["annihilations"]
             nfs.append(nf)
         for nf in nfs[1:]:
             assert nf == nfs[0], f"Confluence failure with R2* on {w0}"
 
     summary["overlap_words_tested"] = len(overlap_words)
-    summary["nontrivial_overlaps_confluent"] = nontrivial_overlaps
-    summary["strict_psi_descent_steps"] = total_psi_steps
+    summary["words_with_multiple_matches"] = words_with_multiple_matches
+    summary["words_with_distinct_branches"] = words_with_distinct_branches
+    summary["rule_applications"] = total_rule_applications
+    summary["monomial_psi_comparisons"] = total_monomial_psi_comparisons
+    summary["annihilation_steps"] = total_annihilations
 
     # 5. Exact Rational Linear Independence over Q (2D & 3D adversarial suites)
     rw2 = Rewriter(2)

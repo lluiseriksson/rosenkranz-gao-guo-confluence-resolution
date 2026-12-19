@@ -1,4 +1,4 @@
-# Disproof and Complete Repair of the Rosenkranz-Gao-Guo Confluence Conjecture
+# Disproof of the Rosenkranz-Gao-Guo Confluence Conjecture and Convergent Normal Forms for Polynomial Partial Integral Operators
 
 **Author:** Lluis Eriksson
 
@@ -23,5 +23,5 @@ sha256sum --check SHA256SUMS
 - `verify/hp_check.py`: 55-digit `mpmath` Gauss-Legendre integral cross-checks.
 - `verify/check_tex_parity.py`: Automated TeX table/count/Lean parity checker.
 - `tests/test_rgg_resolution.py`: Adversarial positive and negative `pytest` suite.
-- `lean/RGGConfluence.lean`, `lean/AuditAxioms.lean`: Pure-`Init` Lean 4.36.0 formalization of 11 core theorems (`-DwarningAsError=true`, axioms subset of `{propext, Quot.sound}`).
+- `lean/RGGConfluence.lean`, `lean/AuditAxioms.lean`: Pure-`Init` Lean 4.36.0 formalization (29 theorem declarations, 11 selected principal theorems audited by `#print axioms`, `-DwarningAsError=true`, axioms subset of `{propext, Quot.sound}`).
 - `SHA256SUMS`: Linux LF file integrity manifest.

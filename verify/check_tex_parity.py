@@ -78,9 +78,12 @@ def main(summary=None):
         f"${summary['disproof_3letter_pairs']}$ three-letter pairs",
         f"${summary['disproof_2letter_pairs']}$ two-letter pairs",
         f"${summary['deep_zero_row_witnesses']}$ deep zero-row witnesses",
-        f"${summary['overlap_words_tested']}$ overlap words",
-        f"${summary['nontrivial_overlaps_confluent']}$ nontrivial overlaps",
-        f"${summary['strict_psi_descent_steps']}$ strict $\\Psi_n$-descent steps",
+        f"${summary['overlap_words_tested']}$ generated overlap words",
+        f"${summary['words_with_multiple_matches']}$ multi-match words",
+        f"${summary['words_with_distinct_branches']}$ words with distinct immediate branches",
+        f"${summary['rule_applications']}$ rule applications",
+        f"${summary['monomial_psi_comparisons']}$ strict monomial $\\Psi_n$-comparisons",
+        f"${summary['annihilation_steps']}$ annihilation steps",
         f"${summary['exact_Q_rank_2d']}/{summary['exact_Q_count_2d']}$ (2D)",
         f"${summary['exact_Q_rank_3d']}/{summary['exact_Q_count_3d']}$ (3D)",
         f"total degree ${summary['formal_exponential_cancellation_verified_deg']}$",
@@ -88,7 +91,7 @@ def main(summary=None):
     for tok in expected_tokens:
         assert tok in tab_scripts, f"Missing exact parity token in tab:scripts: {tok}"
 
-    print("TEX_PARITY_OK: all 11 Lean theorems, 9 exact counts, zero dashes, canonical author verified.")
+    print("TEX_PARITY_OK: all 11 Lean theorems, 12 exact counts, zero dashes, canonical author verified.")
 
 
 if __name__ == "__main__":

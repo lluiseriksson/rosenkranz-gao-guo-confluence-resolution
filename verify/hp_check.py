@@ -3,11 +3,11 @@
 50-digit high-precision mpmath cross-check for the Rosenkranz-Gao-Guo
 Conjecture resolution (arXiv:1503.01694, Conj. 4.12 / JAA 2019).
 
-Evaluates multivariable iterated integrals and formal-exponential identities
+Evaluates 7 multivariable iterated-integral and formal-exponential identities
 at transcendental points (x1, x2, x3) = (sqrt(2), pi/3, e/2) and
-(xi1, xi2, xi3) = (ln(3), sqrt(5)/2, pi/4) using mpmath at 50 decimal digits
-with exact Gauss-Legendre quadrature (order 32, accuracy < 1e-50 on smooth
-analytic integrands on bounded intervals).
+(xi1, xi2, xi3) = (ln(3), sqrt(5)/2, pi/4) using mpmath at 55-digit working
+precision with 32-node Gauss-Legendre quadrature (enforced tolerance 1e-48;
+observed maximum residual < 1e-50 across all 7 tested identities).
 """
 
 import mpmath as mp
@@ -17,7 +17,7 @@ TOL = mp.mpf("1e-48")
 
 
 def gl_nodes_weights(m):
-    """Exact 55-digit Gauss-Legendre nodes and weights on [0, 1]."""
+    """55-digit Gauss-Legendre quadrature nodes and weights on [0, 1]."""
     # Compute roots of P_m(2t - 1) using Newton's method on Legendre polynomial P_m
     nodes = []
     weights = []

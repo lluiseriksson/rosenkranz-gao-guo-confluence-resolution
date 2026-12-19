@@ -104,7 +104,11 @@ def test_full_zero_float_suite_and_tex_parity():
     """Run the full zero-float audit and TeX parity verification."""
     summary = run_all_checks()
     assert summary["disproof_3letter_pairs"] == 10
-    assert summary["nontrivial_overlaps_confluent"] == 205
+    assert summary["words_with_multiple_matches"] == 182
+    assert summary["words_with_distinct_branches"] == 116
+    assert summary["rule_applications"] == 2628
+    assert summary["monomial_psi_comparisons"] == 3618
+    assert summary["annihilation_steps"] == 876
     assert summary["exact_Q_rank_2d"] == summary["exact_Q_count_2d"] == 65
     assert summary["exact_Q_rank_3d"] == summary["exact_Q_count_3d"] == 37
 
